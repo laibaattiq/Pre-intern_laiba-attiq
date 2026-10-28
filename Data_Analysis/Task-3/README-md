@@ -1,1 +1,75 @@
+# News Data Scraping & Database Management
+
+## Project Overview
+
+This project focuses on large-scale news data collection using Python. It involves scraping 100,000 news articles from online sources, configuring a virtual environment, managing environment variables, establishing a PostgreSQL database connection, and storing the collected data in the database.
+
+The project demonstrates a complete data collection and storage workflow, from environment setup to database integration.
+
+## Project Objectives
+
+* Set up an isolated Python virtual environment.
+* Configure environment variables using a `.env` file.
+* Scrape 100,000 news articles from online sources.
+* Extract and organize relevant news information.
+* Establish a connection between Python and PostgreSQL.
+* Store the collected news data in the database.
+* Organize the project for future data analysis and preprocessing.
+
+## Technologies Used
+
+* **Python** — Core programming language
+* **Virtual Environment (venv)** — Dependency isolation
+* **python-dotenv** — Environment variable management
+* **Requests** — HTTP requests
+* **Feedparser** — RSS feed parsing
+* **PostgreSQL** — Relational database
+* **psycopg2** — Python–PostgreSQL connectivity
+* **CSV** — Structured data storage and export
+
+## Dataset Information
+
+The project collects up to 100,000 news articles.
+
+The dataset may contain the following fields, depending on the source:
+
+| Field            | Description                         |
+| ---------------- | ----------------------------------- |
+| Source           | Name of the news source             |
+| Title            | News article headline               |
+| Description      | Summary of the article              |
+| Published Date   | Article publication date and time   |
+| Author/Publisher | Author or publisher, when available |
+| URL              | Original article link               |
+
+## Project Workflow
+
+1. **Environment Setup:** Created a Python virtual environment to isolate project dependencies.
+2. **Environment Configuration:** Used a `.env` file to manage database credentials and configuration variables.
+3. **News Scraping:** Collected 100,000 news articles from online sources using Python.
+4. **Database Connection:** Connected Python to PostgreSQL.
+5. **Data Storage:** Stored the collected news records in the PostgreSQL database.
+6. **Data Preparation:** Organized the project for subsequent data cleaning, preprocessing, and analysis.
+
+## Security
+
+* Database credentials are managed through environment variables.
+* The `.env` file should not be committed to a public repository.
+* Virtual environment files should be excluded from version control.
+
+## Future Improvements
+
+* Data validation and cleaning
+* Duplicate article detection
+* Missing value handling
+* Data preprocessing
+* Exploratory Data Analysis (EDA)
+* Data visualization
+* Preparation of datasets for machine learning
+
+## Author
+
+**Laiba Attiq**
+
+Python Developer | Aspiring AI Engineer | Software Engineering Student
 
