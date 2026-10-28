@@ -28,16 +28,6 @@ This project focuses on collecting and preprocessing 100,000 news articles using
 5. **Processed Data Storage:** Saved the preprocessed data into a separate CSV file.
 6. **Ready for Analysis:** Prepared the processed dataset for further data analysis.
 
-## 📂 Project Structure
-
-```text
-Data_Preprocessing/
-│
-├── raw_news_data.csv
-├── data_preprocessing.py
-├── processed_news_data.csv
-└── README.md
-```
 
 ## 📊 Dataset Description
 
