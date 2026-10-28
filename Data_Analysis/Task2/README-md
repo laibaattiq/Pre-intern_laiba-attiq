@@ -1,1 +1,51 @@
 
+# News Data Collection — 100,000 Articles
+
+## Project Overview
+
+This project focuses on collecting 100,000 news articles from online news sources using Python. The collected data is organized into a structured dataset for data analysis, cleaning, preprocessing, and future machine learning applications.
+
+## Objectives
+
+* Collect 100,000 news articles from online sources.
+* Extract relevant information from news articles.
+* Store the collected data in CSV format.
+* Organize large-scale news data for further analysis.
+* Prepare the dataset for data science and machine learning workflows.
+
+## Technologies Used
+
+* Python
+* Requests
+* Feedparser
+* CSV
+
+## Dataset Information
+
+| Column           | Description                         |
+| ---------------- | ----------------------------------- |
+| Source           | Name of the news source             |
+| Title            | News article headline               |
+| Description      | Short article summary               |
+| Published Date   | Publication date and time           |
+| Author/Publisher | Author or publisher, when available |
+| URL              | Original article link               |
+
+## Data Storage
+
+The collected news articles are stored in CSV format for easy access, data processing, and further analysis.
+
+## Future Improvements
+
+* Data cleaning and preprocessing
+* Duplicate article detection
+* Missing value handling
+* Exploratory Data Analysis (EDA)
+* Data visualization
+* Machine learning applications
+
+## Author
+
+**Laiba Attiq**
+
+Python Developer | Aspiring AI Engineer | Software Engineering Student
