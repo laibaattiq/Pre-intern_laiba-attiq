@@ -1,61 +1,47 @@
-# 📰 Task 1: News Data Scraping — 1,000 Articles
+# Task 1: News Data Collection
+ About the Project
 
-## 📌 Project Overview
+This project involves collecting 1,000 news articles from multiple online news sources using Python. The collected data is organized into a structured dataset for further data analysis and preprocessing.
 
-This project focuses on scraping 1,000 news articles from online news sources using Python. The goal is to collect structured news data for further data analysis and preprocessing.
+## Objectives
 
-## 🎯 Objectives
+* Collect 1,000 news articles.
+* Extract relevant information from news sources.
+* Store the collected data in CSV format.
+* Prepare the dataset for future analysis.
 
-* Collect 1,000 news articles from online sources.
-* Extract relevant information from news articles.
-* Organize the collected data into a structured format.
-* Store the scraped data in a CSV file for further analysis.
+## Technologies
 
-## 🛠️ Technologies Used
+* Python
+* Requests
+* Feedparser
+* CSV
 
-* **Python** — Data collection and processing
-* **Feedparser** — Extracting news data from RSS feeds
-* **Requests** — Sending HTTP requests
-* **CSV** — Storing collected data in tabular format
+## Dataset Features
 
-## 📊 Data Fields
+The dataset includes:
 
-The collected dataset includes the following fields:
+* News Source
+* Article Title
+* Description
+* Published Date and Time
+* Author/Publisher
+* Article URL
 
-| Column           | Description                                 |
-| ---------------- | ------------------------------------------- |
-| Source           | Name of the news source                     |
-| Title            | Headline of the article                     |
-| Description      | Short summary of the article                |
-| Published Date   | Publication date and time                   |
-| Author/Publisher | Article author or publisher, when available |
-| URL              | Link to the original article                |
+## Data Storage
 
-## 📁 Project Structure
+All collected news data is stored in CSV format, making it accessible for data cleaning, preprocessing, and exploratory data analysis.
 
-```text
-Task_1_News_Scraping_1000_Articles/
-│
-├── news_scraper.py
-├── news_articles.csv
-└── README.md
-```
+## Future Work
 
-## 💾 Dataset
+* Data cleaning and preprocessing
+* Duplicate removal
+* Missing value handling
+* Exploratory Data Analysis (EDA)
+* Data visualization
 
-The collected news articles are stored in CSV format. The dataset can be opened in Microsoft Excel or imported into Python for further processing and analysis.
-
-## 🔍 Future Improvements
-
-* Clean and preprocess the collected data.
-* Remove duplicate news articles.
-* Handle missing values.
-* Perform exploratory data analysis (EDA).
-* Visualize news data using charts and graphs.
-
-## 👩‍💻 Author
+## Author
 
 **Laiba Attiq**
 
 Python Developer | Aspiring AI Engineer | Software Engineering Student
-
