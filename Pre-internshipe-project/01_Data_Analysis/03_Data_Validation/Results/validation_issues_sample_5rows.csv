@@ -1,0 +1,2 @@
+rule_id,severity,scope,row_index,field,message
+NONE,NONE,dataset,,all,"No validation issues found (0 issues across 151,365 rows)."

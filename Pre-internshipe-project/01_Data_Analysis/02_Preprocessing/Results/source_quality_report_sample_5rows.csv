@@ -1,0 +1,6 @@
+source,total_rows,clean_rows,rejected_rows,clean_pct
+STAT News,21300,21300,0,100.0
+Wired,17508,17507,1,99.99
+TechCrunch,16819,16678,141,99.16
+ClutchPoints,13021,13021,0,100.0
+GiveMeSport,11611,11611,0,100.0

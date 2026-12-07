@@ -1,0 +1,5 @@
+algorithm,n_clusters,silhouette_score,davies_bouldin_index,calinski_harabasz_score,noise_pct,largest_cluster_pct,smallest_cluster_pct
+DBSCAN,2,0.2491,2.1434,15.65,92.73,7.08,0.2
+HDBSCAN,2,0.1334,3.3261,480.21,28.93,53.08,17.99
+Hierarchical,5,0.1066,3.8226,326.49,0.0,21.27,18.4
+MiniBatch_KMeans,5,0.1061,3.8564,327.05,0.0,21.04,18.89

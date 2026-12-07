@@ -1,0 +1,3 @@
+algorithm,n_clusters,batch_size,inertia,silhouette_score,davies_bouldin_index,calinski_harabasz_score,noise_pct
+MiniBatch_KMeans,5,1024,81637.57,0.1061,3.8564,327.05,0.0
+MiniBatch_KMeans,5,2048,82578.76,0.0817,4.0231,294.03,0.0

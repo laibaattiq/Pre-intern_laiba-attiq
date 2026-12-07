@@ -1,0 +1,5 @@
+algorithm,n_clusters,silhouette_score,davies_bouldin_index,calinski_harabasz_score,noise_pct
+Hierarchical_Ward,5,0.0919,4.0492,181.63,0.0
+Hierarchical_Ward,4,0.0817,4.3959,194.76,0.0
+Hierarchical_Ward,6,0.0813,4.0092,161.53,0.0
+Hierarchical_Ward,7,0.0739,3.8947,147.08,0.0

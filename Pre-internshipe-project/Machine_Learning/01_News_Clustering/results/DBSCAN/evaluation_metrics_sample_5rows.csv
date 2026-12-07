@@ -1,0 +1,6 @@
+algorithm,eps,min_samples,n_clusters,silhouette_score,davies_bouldin_index,calinski_harabasz_score,noise_pct
+DBSCAN,0.4,20,14,0.2132,2.1542,73.52,80.17
+DBSCAN,0.55,10,2,0.0542,2.4212,6.91,9.72
+DBSCAN,0.4,10,22,0.0409,2.5039,34.0,68.58
+DBSCAN,0.5,20,3,0.0138,2.6254,18.23,32.41
+DBSCAN,0.5,10,5,0.0016,2.0701,8.04,23.7

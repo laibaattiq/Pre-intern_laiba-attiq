@@ -1,0 +1,6 @@
+field,total_rows,non_missing,missing,completeness_pct,distinct_non_missing
+news_url_clean,151367,151366,1,100.0,151366
+title_clean,151367,151367,0,100.0,151367
+published_at_utc,151367,151367,0,100.0,134696
+author_clean,151367,84327,67040,55.71,7873
+content_clean,151367,151367,0,100.0,151366
