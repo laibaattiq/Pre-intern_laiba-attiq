@@ -1,0 +1,96 @@
+{
+  "model": "Linear Regression (Multi-Class One-Hot)",
+  "features": "TF-IDF (20,000 n-grams 1-2) -> TruncatedSVD (200 components)",
+  "train_samples": 80000,
+  "test_samples": 10000,
+  "hyperparameters": {
+    "fit_intercept": true,
+    "svd_components": 200,
+    "target_encoding": "one-hot argmax (5 classes)"
+  },
+  "accuracy": 0.9531,
+  "accuracy_pct": 95.31,
+  "macro_precision": 0.9525,
+  "macro_recall": 0.9529,
+  "macro_f1": 0.9526,
+  "weighted_f1": 0.9533,
+  "elapsed_seconds": 22.89,
+  "per_class_metrics": {
+    "Energy": {
+      "precision": 0.9532105525136884,
+      "recall": 0.9555888223552894,
+      "f1-score": 0.9543982058310491,
+      "support": 2004.0
+    },
+    "Health": {
+      "precision": 0.9751340809361287,
+      "recall": 0.9411764705882353,
+      "f1-score": 0.9578544061302682,
+      "support": 2125.0
+    },
+    "Politics": {
+      "precision": 0.9439252336448598,
+      "recall": 0.9439252336448598,
+      "f1-score": 0.9439252336448598,
+      "support": 2033.0
+    },
+    "Sports": {
+      "precision": 0.9900348779272546,
+      "recall": 0.9875745526838966,
+      "f1-score": 0.9888031848718587,
+      "support": 2012.0
+    },
+    "Technology": {
+      "precision": 0.9,
+      "recall": 0.9364731653888281,
+      "f1-score": 0.9178743961352657,
+      "support": 1826.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Energy",
+      "Health",
+      "Politics",
+      "Sports",
+      "Technology"
+    ],
+    "matrix": [
+      [
+        1915,
+        8,
+        22,
+        4,
+        55
+      ],
+      [
+        8,
+        2000,
+        49,
+        4,
+        64
+      ],
+      [
+        26,
+        23,
+        1919,
+        3,
+        62
+      ],
+      [
+        3,
+        6,
+        7,
+        1987,
+        9
+      ],
+      [
+        57,
+        14,
+        36,
+        9,
+        1710
+      ]
+    ]
+  }
+}

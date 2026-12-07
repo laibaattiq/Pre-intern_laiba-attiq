@@ -1,0 +1,29 @@
+{
+  "task": "Task 5 \u2014 Linear Regression, Logistic Regression & KNN (TF-IDF)",
+  "dataset": "Pre-internshipe-project 100k News Dataset (80,000 train / 10,000 test)",
+  "feature_engineering": "TF-IDF (max_features=20000, ngram_range=(1,2), sublinear_tf=True)",
+  "models": [
+    {
+      "model": "Linear Regression (Multi-Class One-Hot)",
+      "accuracy_pct": 95.31,
+      "macro_f1": 0.9526,
+      "weighted_f1": 0.9533,
+      "elapsed_seconds": 22.89
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy_pct": 96.28,
+      "macro_f1": 0.9623,
+      "weighted_f1": 0.9629,
+      "elapsed_seconds": 4.18
+    },
+    {
+      "model": "K-Nearest Neighbors (KNN)",
+      "accuracy_pct": 94.67,
+      "macro_f1": 0.946,
+      "weighted_f1": 0.9466,
+      "elapsed_seconds": 27.59
+    }
+  ],
+  "best_model": "Logistic Regression"
+}
