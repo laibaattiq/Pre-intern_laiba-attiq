@@ -1,0 +1,20 @@
+{
+  "total_mislabeled_input": 12486,
+  "successfully_relabeled": 12486,
+  "failed_to_label": 0,
+  "matches_true_category_count": 5445,
+  "matches_true_category_pct": 43.61,
+  "mean_api_confidence": 0.8601,
+  "validation_status_counts": {
+    "verified": 11853,
+    "rechecked_verified": 633
+  },
+  "api_category_counts": {
+    "Energy": 3390,
+    "Politics": 2841,
+    "Health": 2773,
+    "Technology": 2617,
+    "Sports": 865
+  },
+  "model_used": "gemini-3.1-flash-lite"
+}

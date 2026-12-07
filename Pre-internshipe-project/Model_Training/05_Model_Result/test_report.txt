@@ -1,0 +1,200 @@
+=== TEST REPORT ===
+Model: roberta-base (Best Epoch: 4)
+Test Samples: 10000
+Test Loss: 0.1418
+Test Accuracy: 0.9601 (96.01%)
+Weighted Precision: 0.9600 | Weighted Recall: 0.9601 | Weighted F1: 0.9600
+Macro F1: 0.9602
+
+              precision    recall  f1-score   support
+
+      Energy     0.9564    0.9635    0.9599      1889
+      Health     0.9578    0.9601    0.9589      2104
+    Politics     0.9518    0.9349    0.9433      2089
+      Sports     0.9840    0.9919    0.9880      1985
+  Technology     0.9504    0.9514    0.9509      1933
+
+    accuracy                         0.9601     10000
+   macro avg     0.9601    0.9604    0.9602     10000
+weighted avg     0.9600    0.9601    0.9600     10000
+
+Confusion Matrix:
+[[1820    5   34    2   28]
+ [  13 2020   36    8   27]
+ [  41   46 1953   14   35]
+ [   1    4    5 1969    6]
+ [  28   34   24    8 1839]]
+
+=== DETAILED MISCLASSIFICATIONS ===
+Politics predicted as Health: 46 times
+Politics predicted as Energy: 41 times
+Health predicted as Politics: 36 times
+Politics predicted as Technology: 35 times
+Technology predicted as Health: 34 times
+Energy predicted as Politics: 34 times
+Energy predicted as Technology: 28 times
+Technology predicted as Energy: 28 times
+Health predicted as Technology: 27 times
+Technology predicted as Politics: 24 times
+Politics predicted as Sports: 14 times
+Health predicted as Energy: 13 times
+Health predicted as Sports: 8 times
+Technology predicted as Sports: 8 times
+Sports predicted as Technology: 6 times
+Energy predicted as Health: 5 times
+Sports predicted as Politics: 5 times
+Sports predicted as Health: 4 times
+Energy predicted as Sports: 2 times
+Sports predicted as Energy: 1 times
+
+--- First 30 Misclassified Samples ---
+Sample Index: 5 | Article ID: 65768
+True: Politics | Predicted: Health
+Title: Sexual Assault Education Can't Start in College
+Summary: In her public middle school sex education class in Georgia, Draupadi was handed a rose, told to take a petal off, and pass the rose to the next girl. The passing continued until there were no petals left. The girl left with the stem walked up to the front of the classroom and handed the barren flower to the teacher. The teacher stood up in front of all the girls and said, “Do you see how ugly this rose is?
+--------------------------------------------------
+Sample Index: 20 | Article ID: 74288
+True: Health | Predicted: Technology
+Title: Expanding the Financial Services Frontier: Lessons From Mobile Phone Banking in Kenya | Brookings
+Summary: A large proportion of households in developing countries lack access to financial services, which impedes economic growth and development. A large body of evidence shows that access to financial services, and indeed overall financial development, is crucial to economic growth and poverty reduction. Yet in Sub-Saharan Africa, only 1 in 5 households have access to financial services. In 2007, over 70 percent of Kenyan households did not have bank accounts or relied on informal sources of finance.
+--------------------------------------------------
+Sample Index: 202 | Article ID: 48670
+True: Politics | Predicted: Technology
+Title: The State-Led Crackdown on Grok and xAI Has Begun
+Summary: At least 37 attorneys general for US states and territories are taking action against xAI after people used its chatbot, Grok , to generate a flood of sexualized images earlier this year. On Friday, a bipartisan group of 35 attorneys general published an open letter to xAI demanding it “immediately take all available additional steps to protect the public and users of your platforms, especially the women and girls who are the overwhelming target of [non-consensual intimate images].” (In addition to those who signed the letter, attorneys general from California and Florida tell WIRED they have also taken action.) The letter comes amid an international wave of regulator attention on.
+--------------------------------------------------
+Sample Index: 218 | Article ID: 52241
+True: Health | Predicted: Energy
+Title: Why preserving biodiversity is really, really important
+Summary: Ecologists have warned for decades that Earth is experiencing a biodiversity crisis marked by hundreds of species vanishing annually due to deforestation, overfishing, pollution, and climate change. Despite international agreements like the Convention on Biodiversity, scientists suggest the planet may be entering its first human-caused mass extinction. Historically, arguments for conservation relied heavily on intrinsic values, aesthetics, or the potential discovery of new medicines. However, recent research published in Nature aims to provide much more solid, empirical arguments for why preserving biodiversity is critically important.
+--------------------------------------------------
+Sample Index: 257 | Article ID: 41848
+True: Politics | Predicted: Sports
+Title: The Case for More—and Better—Sex Scenes
+Summary: The debate over sexuality and sex scenes in film and television has resurfaced following actor Penn Badgley's comments about wanting fewer intimate scenes. While actors should have autonomy over their roles, critics argue that reducing or eliminating sex scenes could diminish the depth of storytelling in media. Shows like Game of Thrones and House of the Dragon demonstrate how mature themes are handled differently across various productions.
+--------------------------------------------------
+Sample Index: 271 | Article ID: 39406
+True: Politics | Predicted: Energy
+Title: Charging Up: A chat with Karla Loeb, head of government affairs at…
+Summary: Canary Media’s Charging Up column chronicles gender diversity in the climatetech sector. Part one is a short Q & A with an industry role model about their career path. Please send feedback and tips to [email protected] . Canary thanks FischTank PR for its support of the column.
+--------------------------------------------------
+Sample Index: 308 | Article ID: 62862
+True: Energy | Predicted: Technology
+Title: The Stromer ST5: First look at the $10,000 'Tesla of ebikes'
+Summary: The Stromer ST5 is a high-end electric bicycle priced at $10,000, positioning itself as a premium option in the ebike market. It features a clean design with completely hidden cables and wires, distinguishing it from other bikes on the market. While offering impressive performance and advanced features, it comes at a significantly higher cost than competitors with similar specifications.
+--------------------------------------------------
+Sample Index: 313 | Article ID: 44616
+True: Technology | Predicted: Energy
+Title: Elon Musk is now confident that Tesla (TSLA) will turn a profit during the second half of the year
+Summary: Elon Musk has expressed confidence that Tesla will turn a profit and generate positive cash flow during the second half of the year. This optimistic outlook comes despite skepticism from industry analysts regarding the automaker's financial stability and previous cash burn. Tesla's financial turnaround is heavily tied to reaching a production rate of 5,000 Model 3 vehicles per week. Although high production costs previously strained finances, increased production rates toward the end of the first quarter have provided encouraging momentum.
+--------------------------------------------------
+Sample Index: 314 | Article ID: 86161
+True: Technology | Predicted: Politics
+Title: Economic and Policy Frameworks for Cybersecurity Risks | Brookings
+Summary: Congress and the Obama administration have advanced dozens of proposals addressing cybersecurity. While many of these bills propose admirable policies, they often attempt to address a wide range of issues under a poorly matched set of frameworks. This paper offers three observations built around a framework of risk management to help focus the discussion. First, we caution against conflating different threats simply because they all involve information technology.
+--------------------------------------------------
+Sample Index: 319 | Article ID: 44332
+True: Technology | Predicted: Politics
+Title: Churrascaria Blogging - The American Prospect
+Summary: A Churrascaria is a type of Brazilian eatery where you pay a fixed amount of money in exchange for an unlimited amount of meat. Tuxedoed waiters wander the floor with spits of meat, carving off slices for every customer whose mouth is too full or whose Portuguese is too rudimentary to say no. For awhile, this is The Most Awesome Thing Ever. But then the meat comes faster and faster, and you get fuller and fuller, and you rapidly begin to feel like Lucy at the chocolate factory, only instead of delicious pieces of chocolate, your plate is piled high with cooling cuts of partially cooked flesh.
+--------------------------------------------------
+Sample Index: 355 | Article ID: 15370
+True: Politics | Predicted: Health
+Title: What Is the Burnt Toast Theory? Benefits and Examples
+Summary: The burnt toast theory is a viral TikTok metaphor rooted in chaos theory and the butterfly effect that reframes minor daily inconveniences as positive interventions. By viewing frustrating mishaps—like burning a piece of toast—as potential protection from greater disasters, individuals can cultivate a healthier psychological coping mechanism. This mindset encourages a calm and positive reaction to everyday disruptions to support overall mental well-being.
+--------------------------------------------------
+Sample Index: 374 | Article ID: 89928
+True: Politics | Predicted: Health
+Title: 'We don't have a say': Siobhan Wescott wants to elevate the voices of Native Americans in public health
+Summary: Siobhan Wescott serves as the first endowed professor and director of American Indian health at the University of Nebraska Medical Center. Raised in Alaska as an Athabaskan, she has frequently navigated predominantly white institutions while advocating for marginalized Native communities. Throughout her career, Wescott has worked to improve funding, resources, and representation for Native American medical students and professionals. Nationally, she pushes for grassroots public health initiatives that actively include Native leaders and communities in collective decision-making.
+--------------------------------------------------
+Sample Index: 398 | Article ID: 7825
+True: Politics | Predicted: Health
+Title: Cows R Us - The American Prospect
+Summary: Michael Pollan, author, most recently, of the excellent Michael Pollan, author, most recently, of the excellent Omnivore’s Dilemma , has a long attack on “nutritionism” in the latest NYT Magazine . This bit is particularly on point: It might be argued that, at this point in history, we should simply accept that fast food is our food culture. Over time, people will get used to eating this way and our health will improve. But for natural selection to help populations adapt to the Western diet, we’d have to be prepared to let those whom it sickens die.
+--------------------------------------------------
+Sample Index: 401 | Article ID: 56015
+True: Technology | Predicted: Politics
+Title: Elon Musk's Twitter Isn’t Ready for the Next Natural Disaster
+Summary: During past natural disasters like the 2011 cyclone in American Samoa, emergency officials relied heavily on Twitter to monitor real-time updates from affected residents. The platform's character limit and public accessibility allowed people to share crucial survival information and helped agencies coordinate relief resources effectively. However, critics and former emergency directors suggest that the platform is no longer prepared to handle natural disasters in the same capacity. Changes in platform management and infrastructure have raised concerns about its reliability during future crises. Losing such a versatile, crowdsourced communication tool leaves emergency responders with fewer effective ways to track unfolding emergencies.
+--------------------------------------------------
+Sample Index: 420 | Article ID: 87104
+True: Politics | Predicted: Health
+Title: Gender identity vs. gender expression: Definitions and more
+Summary: Gender identity refers to a person’s internal sense of their gender. Gender expression refers to how people may convey their gender to others through behavior and appearance. Gender exists on a broad spectrum and encompasses both gender identity and expression, in addition to societal expectations about status, behavior, and characteristics associated with certain sex traits. This article defines gender identity and expression in more detail and explores how a person may navigate questions they have about aspects of their gender.
+--------------------------------------------------
+Sample Index: 421 | Article ID: 30489
+True: Energy | Predicted: Technology
+Title: To Study the Next Earth, NASA May Need to Throw Some Shade
+Summary: Astronomers searching for Earth-like exoplanets face a major challenge due to the intense glare of host stars that outshine distant planets by billions of times. To overcome this hurdle, NASA is developing specialized instruments like high-contrast coronagraphs and star shades to block stellar light. These technological innovations will enable telescopes to successfully detect faint planetary atmospheres and potential signs of life.
+--------------------------------------------------
+Sample Index: 428 | Article ID: 9823
+True: Technology | Predicted: Politics
+Title: I’m a Boy. Does Playing Female Characters in Video Games Make Me Gay?
+Summary: A male gamer discusses the social stigma and unwarranted assumptions he faces for choosing to play female video game characters. Critics often jump to conclusions about his sexual orientation or identity based solely on his avatar choice. The discussion draws a parallel to societal anxieties surrounding lab-grown meat and moral purity.
+--------------------------------------------------
+Sample Index: 460 | Article ID: 9908
+True: Health | Predicted: Energy
+Title: What Do the Numbers on Plastic Mean, and Should You Avoid Any?
+Summary: Plastic containers labeled with numbers 1, 2, 4, or 5 are generally considered safe for food storage, whereas numbers 3, 6, and 7 should be used minimally. The numbers inside recycling triangles indicate the specific type of plastic and whether it is recyclable, with certain variants linked to health concerns. Experts advise against heating or reheating food in plastic containers and recommend using glass, ceramic, or stainless steel instead.
+--------------------------------------------------
+Sample Index: 510 | Article ID: 20526
+True: Health | Predicted: Politics
+Title: The Challenges of Incorporating Empowerment into the HDI: Some Lessons from Happiness Economics and Quality of Life Research | Brookings
+Summary: The introduction of the HDI sparked a major debate about the adequacy of income as a measure of development. Perhaps as a result, scholars have developed a number of novel measures of well being. Prominent among these is the use of happiness surveys to study well being in its various dimensions, ranging from well being within persons, to the determinants of well being across individuals, to the effects of contextual factors, such as the environment, political regime, and macroeconomic conditions. Sen’s capabilities approach to poverty, which underlies the HDI, highlights the lack of capacity of the poor to make choices or to take certain actions.
+--------------------------------------------------
+Sample Index: 527 | Article ID: 13800
+True: Health | Predicted: Politics
+Title: A Law That's Out of Date: Anti-Tying Restrictions On Banks | Brookings
+Summary: law has prohibited banks from tying their loans to other non-banking products, even if the bundle of services is offered at a discount to customers. The law has had two rationales: to prevent banks from exploiting an unequal bargaining position relative to their customers by forcing them to buy unwanted products or services, and to keep banks from lending out money at below market rates, putting themselves and the fund that insures that their deposits at risk. Critics looking for new scapegoats in the Enron affair have seized upon allegations that some of the country’s largest banks that loaned the company money did so because they were too eager to.
+--------------------------------------------------
+Sample Index: 567 | Article ID: 33227
+True: Health | Predicted: Technology
+Title: It Should Be Harder to Apply for a Job. No, Really
+Summary: Hiring managers are currently facing an unprecedented surge in job applications driven largely by automation and artificial intelligence tools. While job postings used to attract a manageable number of human applicants, they now frequently receive hundreds or thousands of submissions. Many of these incoming resumes are either completely fake or artificially generated, complicating the evaluation process. This overwhelming volume makes it significantly harder for recruiters to identify genuine talent.
+--------------------------------------------------
+Sample Index: 602 | Article ID: 74404
+True: Sports | Predicted: Politics
+Title: Eddie Hearn Stunned After Finding Out How Much Sean O'Malley Was Paid For UFC Freedom 250 Fight
+Summary: UFC Freedom 250 took place at the White House on Donald Trump's 80th birthday, costing parent company TKO over $60 million to produce. Despite the massive event budget, fighter payouts were relatively modest by comparison, though Alex Pereira still earned a hefty $10 million despite losing his bout. Boxing promoter Eddie Hearn expressed astonishment upon learning about the stark financial disparities across combat sports.
+--------------------------------------------------
+Sample Index: 616 | Article ID: 6213
+True: Technology | Predicted: Health
+Title: Un-stealthy energy storage company leaps out of stealth mode to challenge Tesla Powerwall
+Summary: Hospitals and health care providers facing crippling ransomware attacks often experience prolonged system downtime and operational chaos. Beyond dealing with the immediate crisis, organizations must navigate an unnecessary bureaucratic hurdle involving assurance or attestation letters. These letters, which are not legally required, are sent to connected software and service companies to verify that networks are safe to reconnect. Consequently, this administrative red tape significantly slows down recovery efforts and adds stress to medical staff.
+--------------------------------------------------
+Sample Index: 620 | Article ID: 27658
+True: Politics | Predicted: Health
+Title: How a crash course in public health could lead to a big boost in NIH funding
+Summary: Tom Cole transitioned from a politically savvy House operative to the chairman of the powerful panel funding medical research. Known for his pragmatic approach and close ties to former Speaker John Boehner, Cole was an unexpected choice for health care leadership. Despite lacking a background in medical science, he now oversees critical funding for health programs in Washington. His political experience includes managing Republican re-election efforts and serving as chief of staff at the Republican National Committee. The article discusses his background and political journey before requiring a subscription to read further.
+--------------------------------------------------
+Sample Index: 632 | Article ID: 75423
+True: Health | Predicted: Politics
+Title: How Trump Gutted OSHA and Workplace Safety Rules
+Summary: The coronavirus had already begun tearing through the JBS Foods beef processing plant in Greeley, Colorado, when Kim Cordova wrote to the Occupational Safety and Health Administration in late March. Cordova, the president of UFCW Local 7, asked the federal agency to send inspectors to that plant, where 3,000 members of the union work, as well as to five other businesses where members of the local work. Many of the JBS workers, who cut, process, and package the meat from the newly slaughtered animals, had begun to fall sick with Covid-19. Yet JBS hadn’t provided the workers with masks and in some cases had advised specifically against wearing them, according.
+--------------------------------------------------
+Sample Index: 711 | Article ID: 69190
+True: Energy | Predicted: Health
+Title: Doctors pledge to do no harm. The entire health care sector should do the same by battling climate change
+Summary: The UN Intergovernmental Panel on Climate Change emphasizes that human influence has significantly warmed the atmosphere, oceans, and land. Because climate change severely impacts global health through extreme weather, heat waves, and food supply disruptions, the healthcare sector must take a leading role in environmental action. Given that healthcare operations account for a notable percentage of global greenhouse gas emissions, adopting sustainable policies can ultimately prevent countless premature deaths.
+--------------------------------------------------
+Sample Index: 725 | Article ID: 70330
+True: Health | Predicted: Technology
+Title: British Columbia in state of emergency while 19,000 flee Yellowknife fire - Carbon Brief
+Summary: The horror movie landscape has increasingly embraced 'elevator-pitch horror,' films defined by high-concept premises that can be summarized instantly. Recent examples include movies centered around terrifying Airbnb rentals, lethal infectious smiles, haunted virtual meetings, and killer animals. While these cinematic concepts are not entirely new, films featuring these easily marketable ideas have reached a notable peak in popularity. Audiences continue to gravitate toward these thrilling, easily digestible horror narratives.
+--------------------------------------------------
+Sample Index: 746 | Article ID: 5729
+True: Politics | Predicted: Health
+Title: A FEATURE, NOT... - The American Prospect
+Summary: Michael Tanner , Cato’s health policy director, is not happy (PDF) about the Massachusetts plan: Individual mandates cross an important practical and philosophical line: once we accept the principle that it is the government�s responsibility to ensure that every American has health insurance, we guarantee even more government involvement with and control over large portions of our health care system. Compulsory, government-defined insurance opens the door to even more widespread regulation of the health care industry and political interference in personal health care decisions. The result will be a slow but steady spiral downward toward a government-run national health care system. Ezra Klein is a former Prospect writer and current.
+--------------------------------------------------
+Sample Index: 783 | Article ID: 77823
+True: Energy | Predicted: Health
+Title: Climate Change Breaks Plant Immune Systems. Can They Be Rebooted?
+Summary: High temperatures and heat waves can severely compromise plant immune systems, causing leaves to turn yellow and wither. Researchers like Sheng-Yang He at Duke University study why vital defense hormones like salicylic acid fail under thermal stress. Understanding these molecular mechanisms could help scientists find ways to protect major crops from climate change impacts. Protecting plant immunity is crucial for ensuring food security as global temperatures continue to rise.
+--------------------------------------------------
+Sample Index: 786 | Article ID: 33894
+True: Health | Predicted: Politics
+Title: Imani Perry’s Blue Notes
+Summary: The story goes that the lyrics to “ Black and Blue ,” the jazz standard popularized by Louis Armstrong, were written at gunpoint. In 1929, the songwriter Andy Rafaz (born Andriamanantena Paul Razafinkarefo, son of Henri and Jennie Razafinkarefo, a nephew of a Malagasy queen in Madagascar and daughter of first African American consul to Imerina, respectively) was confronted by the mobster-bootlegger Dutch Schultz, the main investor in a revue Rafaz had worked on with legendary pianist-composer Fats Waller, called “Hot Chocolates.” Schultz—with a gun pointed at Rafaz’s head—told him the show needed another number, a comedy song about the hardships of being Black, or else Rafaz would not live.
+--------------------------------------------------

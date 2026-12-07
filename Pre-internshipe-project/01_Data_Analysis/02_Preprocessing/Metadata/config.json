@@ -1,0 +1,29 @@
+{
+  "input_csv": "../../01_Scraping/Results/scrapped_data.csv",
+  "output_csv": "../Results/preprocessed_news.csv",
+  "rejected_csv": "../Results/rejected_news.csv",
+  "quality_flags_csv": "../Results/quality_flags_report.csv",
+  "source_quality_csv": "../Results/source_quality_report.csv",
+  "summary_json": "./preprocessing_summary.json",
+  "preprocessing_steps": [
+    "1. Standardize column names (Origin->news_url, Source->source, Title->title, Author->author, Description->description, Content->content, Time->published_time)",
+    "2. Clean text fields (HTML unescape, strip HTML tags, Unicode NFKC normalization, whitespace collapse, empty->NaN)",
+    "3. Normalize URLs (validate HTTP/HTTPS scheme and strip tracking query parameters)",
+    "4. Parse published_time into UTC (published_time_utc)",
+    "5. Compute quality flags (missing_url, missing_title, missing_content, short_title, short_content, invalid_date, is_dup_url, is_dup_title, is_dup_content)",
+    "6. Reject invalid/duplicate rows and export clean dataset, rejected rows, and summary reports"
+  ],
+  "thresholds": {
+    "min_title_chars": 10,
+    "min_content_words": 50,
+    "tracking_params": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_term",
+      "utm_content",
+      "fbclid",
+      "gclid"
+    ]
+  }
+}

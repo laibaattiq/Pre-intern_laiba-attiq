@@ -1,0 +1,46 @@
+{
+  "model_name": "roberta-base",
+  "architecture": "Encoder Transformer (RoBERTa-base with Sequence Classification Head)",
+  "num_labels": 5,
+  "label_names": [
+    "Energy",
+    "Health",
+    "Politics",
+    "Sports",
+    "Technology"
+  ],
+  "input_format": "title + summary (token-pair encoding)",
+  "max_length": 192,
+  "batch_size": 64,
+  "eval_batch_size": 128,
+  "epochs": 6,
+  "loss_function": "CrossEntropyLoss",
+  "label_smoothing": 0.05,
+  "optimizer": "AdamW",
+  "learning_rate": 2e-05,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "weight_decay": 0.01,
+  "lr_scheduler": "linear_schedule_with_warmup",
+  "warmup_ratio": 0.1,
+  "max_grad_norm": 1.0,
+  "freeze_bottom_layers": 0,
+  "max_train_samples": null,
+  "selection_metric": "val_macro_f1",
+  "evaluation_metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "macro_f1",
+    "weighted_f1",
+    "confusion_matrix"
+  ],
+  "random_seed": 42,
+  "train_csv": "../03_Train-Test_Data/train.csv",
+  "val_csv": "../03_Train-Test_Data/val.csv",
+  "test_csv": "../03_Train-Test_Data/test.csv",
+  "output_dir": "../05_Model_Result"
+}

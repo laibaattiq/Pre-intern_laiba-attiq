@@ -1,0 +1,36 @@
+2026-12-03 03:04:40,112 | INFO | Loaded train=80000, val=10000, test=10000
+2026-12-03 03:04:40,241 | INFO | HTTP Request: GET https://huggingface.co/api/models/roberta-base "HTTP/1.1 307 Temporary Redirect"
+2026-12-03 03:04:40,355 | INFO | HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-base "HTTP/1.1 200 OK"
+2026-12-03 03:04:40,467 | INFO | HTTP Request: GET https://huggingface.co/api/models/roberta-base/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-12-03 03:04:40,572 | INFO | HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-base/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 03:04:40,679 | INFO | HTTP Request: GET https://huggingface.co/api/models/roberta-base/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-12-03 03:04:40,783 | INFO | HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-base/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 03:04:41,373 | INFO | HTTP Request: GET https://huggingface.co/api/models/roberta-base "HTTP/1.1 307 Temporary Redirect"
+2026-12-03 03:04:41,478 | INFO | HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-base "HTTP/1.1 200 OK"
+2026-12-03 03:08:10,383 | INFO | Epoch 1/4 | Step 250/1250 | Loss: 0.9020
+2026-12-03 03:10:19,555 | INFO | Epoch 1/4 | Step 500/1250 | Loss: 0.6294
+2026-12-03 03:12:28,635 | INFO | Epoch 1/4 | Step 750/1250 | Loss: 0.5358
+2026-12-03 03:14:37,834 | INFO | Epoch 1/4 | Step 1000/1250 | Loss: 0.4873
+2026-12-03 03:16:47,128 | INFO | Epoch 1/4 | Step 1250/1250 | Loss: 0.4568
+2026-12-03 03:18:24,973 | INFO | Epoch 1 (748.2s) | Val Loss=0.1677 | Val Acc=0.9444 | Val Macro-F1=0.9444
+2026-12-03 03:18:37,530 | INFO | Updated best_model.pt (Val Macro-F1=0.9444)
+2026-12-03 03:20:47,123 | INFO | Epoch 2/4 | Step 250/1250 | Loss: 0.3164
+2026-12-03 03:22:56,060 | INFO | Epoch 2/4 | Step 500/1250 | Loss: 0.3144
+2026-12-03 03:25:05,135 | INFO | Epoch 2/4 | Step 750/1250 | Loss: 0.3128
+2026-12-03 03:27:14,461 | INFO | Epoch 2/4 | Step 1000/1250 | Loss: 0.3109
+2026-12-03 03:29:23,407 | INFO | Epoch 2/4 | Step 1250/1250 | Loss: 0.3109
+2026-12-03 03:31:01,142 | INFO | Epoch 2 (743.6s) | Val Loss=0.1417 | Val Acc=0.9576 | Val Macro-F1=0.9576
+2026-12-03 03:31:12,493 | INFO | Updated best_model.pt (Val Macro-F1=0.9576)
+2026-12-03 03:33:22,056 | INFO | Epoch 3/4 | Step 250/1250 | Loss: 0.2817
+2026-12-03 03:35:31,053 | INFO | Epoch 3/4 | Step 500/1250 | Loss: 0.2807
+2026-12-03 03:37:40,292 | INFO | Epoch 3/4 | Step 750/1250 | Loss: 0.2802
+2026-12-03 03:39:48,999 | INFO | Epoch 3/4 | Step 1000/1250 | Loss: 0.2805
+2026-12-03 03:41:58,036 | INFO | Epoch 3/4 | Step 1250/1250 | Loss: 0.2795
+2026-12-03 03:43:34,492 | INFO | Epoch 3 (742.0s) | Val Loss=0.1449 | Val Acc=0.9551 | Val Macro-F1=0.9552
+2026-12-03 03:45:49,949 | INFO | Epoch 4/4 | Step 250/1250 | Loss: 0.2576
+2026-12-03 03:47:58,899 | INFO | Epoch 4/4 | Step 500/1250 | Loss: 0.2564
+2026-12-03 03:50:07,975 | INFO | Epoch 4/4 | Step 750/1250 | Loss: 0.2562
+2026-12-03 03:52:17,064 | INFO | Epoch 4/4 | Step 1000/1250 | Loss: 0.2563
+2026-12-03 03:54:26,328 | INFO | Epoch 4/4 | Step 1250/1250 | Loss: 0.2555
+2026-12-03 03:56:02,543 | INFO | Epoch 4 (742.2s) | Val Loss=0.1444 | Val Acc=0.9592 | Val Macro-F1=0.9592
+2026-12-03 03:56:08,655 | INFO | Updated best_model.pt (Val Macro-F1=0.9592)

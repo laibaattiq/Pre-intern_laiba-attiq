@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-12-02T16:41:55.293596+00:00",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "input_format": "title + summary + top NER entities (ORG/PERSON/GPE)",
+  "num_articles": 100000,
+  "embedding_dim": 384,
+  "dtype": "float32",
+  "l2_normalized": true,
+  "elapsed_seconds": 543.45
+}

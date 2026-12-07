@@ -1,0 +1,21 @@
+=== MODEL TRAINING, VALIDATION & TEST SUMMARY (roberta-base) ===
+
+1. TRAINING PROGRESS (80,000 samples | 4 Epochs | LR: 2e-05 | Label Smoothing: 0.05)
+   - Epoch 1: Train Loss = 0.4568 | Time = 748.2s
+   - Epoch 2: Train Loss = 0.3109 | Time = 743.6s
+   - Epoch 3: Train Loss = 0.2795 | Time = 742.0s
+   - Epoch 4: Train Loss = 0.2555 | Time = 742.2s
+   - Post-Training Train Accuracy (1,000 stratified samples from train.csv, 200/class):
+     Train Loss = 0.0670 | Train Accuracy = 98.90% (0.9890) | Train Macro-F1 = 0.9890
+
+2. VALIDATION PROGRESS (10,000 samples)
+   - Epoch 1: Val Loss = 0.1677 | Val Accuracy = 94.44% (0.9444) | Val Macro-F1 = 0.9444
+   - Epoch 2: Val Loss = 0.1417 | Val Accuracy = 95.76% (0.9576) | Val Macro-F1 = 0.9576
+   - Epoch 3: Val Loss = 0.1449 | Val Accuracy = 95.51% (0.9551) | Val Macro-F1 = 0.9552
+   - Epoch 4: Val Loss = 0.1444 | Val Accuracy = 95.92% (0.9592) | Val Macro-F1 = 0.9592  [Best Epoch]
+
+3. TEST EVALUATION (10,000 samples | Best Epoch: 4)
+   - Test Loss     = 0.1418
+   - Test Accuracy = 96.01% (0.9601)
+   - Macro F1      = 0.9602
+   - Weighted F1   = 0.9600

@@ -1,0 +1,22 @@
+{
+  "total_rows": 100000,
+  "per_category": {
+    "Energy": 20000,
+    "Health": 20000,
+    "Sports": 20000,
+    "Technology": 20000,
+    "Politics": 20000
+  },
+  "source_file": "Data_Validation/validated_news.csv",
+  "columns": [
+    "news_url",
+    "domain",
+    "source",
+    "title",
+    "author",
+    "description",
+    "content",
+    "published_time_utc",
+    "scraped_date_time"
+  ]
+}

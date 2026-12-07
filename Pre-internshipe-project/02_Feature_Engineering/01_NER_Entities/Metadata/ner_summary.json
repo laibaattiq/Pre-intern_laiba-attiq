@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-12-02T16:24:02.060898+00:00",
+  "model": "spacy:en_core_web_sm",
+  "total_articles": 100000,
+  "category_counts": {
+    "Technology": 20000,
+    "Politics": 20000,
+    "Energy": 20000,
+    "Sports": 20000,
+    "Health": 20000
+  },
+  "articles_with_any_entity": 94971,
+  "articles_with_org": 81172,
+  "articles_with_person": 62818,
+  "articles_with_gpe": 51397
+}

@@ -1,0 +1,26 @@
+=== VALIDATION REPORT (roberta-base) ===
+Validation samples: 10000
+Epoch 1: Val Loss=0.1677 | Val Acc=0.9444 (94.44%) | Val Macro-F1=0.9444
+Epoch 2: Val Loss=0.1417 | Val Acc=0.9576 (95.76%) | Val Macro-F1=0.9576
+Epoch 3: Val Loss=0.1449 | Val Acc=0.9551 (95.51%) | Val Macro-F1=0.9552
+Epoch 4: Val Loss=0.1444 | Val Acc=0.9592 (95.92%) | Val Macro-F1=0.9592
+
+--- Best Epoch Validation Classification Report ---
+              precision    recall  f1-score   support
+
+      Energy     0.9536    0.9577    0.9556      1890
+      Health     0.9492    0.9672    0.9581      2104
+    Politics     0.9564    0.9339    0.9450      2089
+      Sports     0.9874    0.9894    0.9884      1984
+  Technology     0.9497    0.9483    0.9490      1933
+
+    accuracy                         0.9592     10000
+   macro avg     0.9593    0.9593    0.9592     10000
+weighted avg     0.9592    0.9592    0.9592     10000
+
+--- Validation Confusion Matrix ---
+[[1810    8   30    5   37]
+ [   8 2035   30    3   28]
+ [  48   57 1951    6   27]
+ [   0    8    8 1963    5]
+ [  32   36   21   11 1833]]

@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-12-02T16:27:59.363944+00:00",
+  "input_csv": "C:\\Users\\User\\OneDrive\\Desktop\\AI_Project\\Balanced\\balanced_100k_news.csv",
+  "output_csv": "C:\\Users\\User\\OneDrive\\Desktop\\AI_Project\\Summarization\\processed_data.csv",
+  "total_articles": 100000,
+  "summarized_non_empty": 100000,
+  "max_sentences": 5,
+  "note": "4 original categories preserved from Gemini summaries (Business removed); Politics summarized locally (extractive, boilerplate cleaned)."
+}

@@ -26,13 +26,24 @@ Understanding AI concepts through practical implementation.
 Developing problem-solving skills.
 Learning to organize and document code on GitHub.
 Repository Structure
-AI-Practical-Tasks/
+Pre-intern_laiba-attiq/
 │
 ├── README.md
-├── Practical-Task-01/
-├── Practical-Task-02/
-├── Practical-Task-03/
-└── Practical-Task-04/
+├── LICENSE
+├── Tasks/
+│   ├── Task_1/
+│   ├── Task2/
+│   ├── Task-3/
+│   └── Task_4/
+└── Pre-internshipe-project/
+    ├── README.md
+    ├── 01_Data_Analysis/
+    ├── 02_Feature_Engineering/
+    ├── Machine_Learning/
+    ├── Model_Training/
+    ├── app.py
+    ├── app_transformer.py
+    └── Pipeline_Visualization_Dashboard.html
 
 
 Connect With Me

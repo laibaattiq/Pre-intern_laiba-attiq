@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-07T19:07:43.389174+00:00",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "total_articles_validated": 100000,
+  "mean_cosine_similarity": 0.9031,
+  "median_cosine_similarity": 0.9284,
+  "min_cosine_similarity": 0.0362,
+  "max_cosine_similarity": 0.9949,
+  "valid_high_ge_0_50": 99360,
+  "acceptable_0_30_to_0_50": 593,
+  "low_similarity_lt_0_30": 47,
+  "elapsed_seconds": 2854.71
+}

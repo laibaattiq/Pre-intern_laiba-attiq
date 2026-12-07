@@ -1,0 +1,12 @@
+{
+  "input_csv": "../../05_Balanced/Results/balanced_100k_news.csv",
+  "output_csv": "../Results/processed_data.csv",
+  "checkpoint_csv": "../Results/summarizer_checkpoint.csv",
+  "summary_json": "./summary.json",
+  "max_sentences": 5,
+  "max_input_chars": 1500,
+  "temperature": 0.2,
+  "max_tokens": 300,
+  "max_workers": 20,
+  "batch_size": 20
+}

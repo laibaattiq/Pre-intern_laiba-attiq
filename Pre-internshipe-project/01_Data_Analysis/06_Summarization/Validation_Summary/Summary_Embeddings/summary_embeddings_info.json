@@ -1,0 +1,6 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "num_summaries": 100000,
+  "embedding_dim": 384,
+  "l2_normalized": true
+}

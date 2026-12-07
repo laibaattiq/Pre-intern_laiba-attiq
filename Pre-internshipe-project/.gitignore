@@ -1,0 +1,26 @@
+# Secrets & virtual environment (NEVER upload)
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large data, embeddings & model checkpoint files (>100MB fails on GitHub)
+*.csv
+*.npy
+*.pt
+*.jsonl
+
+# Folders & files excluded from GitHub upload
+03_Unsupervised_Learning_and_Labeling/
+04_Transformer/
+app_transformer.py
+Machine_Learning/Model2/
+Machine_Learning/Model3_Clean_Data/
+Model_Training/Model2/
+Model_Training/Model3_Clean_Data/
+01_Data_Analysis/02_Preprocessing/config.json
+01_Data_Analysis/02_Preprocessing/main.py
+01_Data_Analysis/02_Preprocessing/split.py
+01_Data_Analysis/02_Preprocessing/summarizer.py

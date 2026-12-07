@@ -1,0 +1,6 @@
+=== TRAINING REPORT (roberta-base) ===
+Train samples: 80000 | Epochs: 4 | LR: 2e-05 | Label Smoothing: 0.05
+Epoch 1: Train Loss=0.4568 | Time=748.2s
+Epoch 2: Train Loss=0.3109 | Time=743.6s
+Epoch 3: Train Loss=0.2795 | Time=742.0s
+Epoch 4: Train Loss=0.2555 | Time=742.2s

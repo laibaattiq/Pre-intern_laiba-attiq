@@ -1,0 +1,20 @@
+{
+  "total_articles": 100000,
+  "method": "Pure Title + Summary + Clustering (MiniBatch_KMeans k=5 mapped via Title+Summary keywords, NO TF-IDF)",
+  "cluster_mapping": {
+    "0": "Energy",
+    "1": "Health",
+    "2": "Technology",
+    "3": "Sports",
+    "4": "Politics"
+  },
+  "mean_centroid_similarity": 0.4276,
+  "source_domain_alignment_pct": 87.51,
+  "category_counts": {
+    "Health": 21043,
+    "Politics": 20889,
+    "Sports": 19843,
+    "Technology": 19332,
+    "Energy": 18893
+  }
+}

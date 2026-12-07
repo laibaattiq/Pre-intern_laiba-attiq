@@ -1,0 +1,8 @@
+{
+  "input_csv": "../../../01_Data_Analysis/06_Summarization/Results/processed_data.csv",
+  "output_csv": "../Results/ner_entities.csv",
+  "summary_json": "../Metadata/ner_summary.json",
+  "spacy_model": "en_core_web_sm",
+  "entity_types": ["ORG", "PERSON", "GPE"],
+  "batch_size": 64
+}

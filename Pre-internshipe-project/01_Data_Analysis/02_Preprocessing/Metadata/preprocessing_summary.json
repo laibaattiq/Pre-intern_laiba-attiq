@@ -1,0 +1,17 @@
+{
+  "rows": 151367,
+  "columns": 45,
+  "invalid_or_missing_urls": 1,
+  "missing_titles": 0,
+  "missing_publication_times": 0,
+  "missing_authors": 67040,
+  "missing_content": 0,
+  "critical_rows": 1,
+  "rows_needing_review": 6229,
+  "exact_duplicate_rows": 0,
+  "duplicate_url_rows": 0,
+  "duplicate_text_rows": 0,
+  "clean_rows": 151366,
+  "review_rows": 6229,
+  "rejected_rows": 1
+}
