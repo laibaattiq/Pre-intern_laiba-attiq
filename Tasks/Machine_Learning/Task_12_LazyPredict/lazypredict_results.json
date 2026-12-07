@@ -1,0 +1,89 @@
+{
+  "task": "Task 12 \u2014 LazyPredict (TF-IDF SVD-80)",
+  "library": "lazypredict",
+  "train_samples_used": 15000,
+  "test_samples": 10000,
+  "leaderboard": [
+    {
+      "Model": "LinearSVC",
+      "Accuracy": 0.9568,
+      "Balanced Accuracy": 0.9564032410817018,
+      "ROC AUC": NaN,
+      "F1 Score": 0.9568721209279207,
+      "Precision": 0.9570217549641249,
+      "Recall": 0.9568,
+      "Time Taken": 6.732631799997762
+    },
+    {
+      "Model": "LogisticRegression",
+      "Accuracy": 0.9561,
+      "Balanced Accuracy": 0.9558074335525768,
+      "ROC AUC": 0.9969626147583833,
+      "F1 Score": 0.9561918688175883,
+      "Precision": 0.9564067647942329,
+      "Recall": 0.9561,
+      "Time Taken": 0.623679100011941
+    },
+    {
+      "Model": "ExtraTreesClassifier",
+      "Accuracy": 0.952,
+      "Balanced Accuracy": 0.9514215498458245,
+      "ROC AUC": 0.9963037090786578,
+      "F1 Score": 0.9520773634819041,
+      "Precision": 0.9523136055155969,
+      "Recall": 0.952,
+      "Time Taken": 2.966250700003002
+    },
+    {
+      "Model": "RidgeClassifier",
+      "Accuracy": 0.9517,
+      "Balanced Accuracy": 0.9511901232468393,
+      "ROC AUC": NaN,
+      "F1 Score": 0.9517967945886845,
+      "Precision": 0.9520474959984764,
+      "Recall": 0.9517,
+      "Time Taken": 0.13840549997985363
+    },
+    {
+      "Model": "RandomForestClassifier",
+      "Accuracy": 0.9509,
+      "Balanced Accuracy": 0.9502908394037686,
+      "ROC AUC": 0.9960321884877198,
+      "F1 Score": 0.9509927865972155,
+      "Precision": 0.9511991203508725,
+      "Recall": 0.9509,
+      "Time Taken": 23.814751800033264
+    },
+    {
+      "Model": "KNeighborsClassifier",
+      "Accuracy": 0.9334,
+      "Balanced Accuracy": 0.9331613504328301,
+      "ROC AUC": 0.9830655971931612,
+      "F1 Score": 0.9337531845127515,
+      "Precision": 0.9348280940952909,
+      "Recall": 0.9334,
+      "Time Taken": 3.9014165999833494
+    },
+    {
+      "Model": "DecisionTreeClassifier",
+      "Accuracy": 0.9148,
+      "Balanced Accuracy": 0.913761255469877,
+      "ROC AUC": 0.9468946570563076,
+      "F1 Score": 0.914783047900011,
+      "Precision": 0.9148062767366825,
+      "Recall": 0.9148,
+      "Time Taken": 5.063161400030367
+    }
+  ],
+  "best_model": {
+    "Model": "LinearSVC",
+    "Accuracy": 0.9568,
+    "Balanced Accuracy": 0.9564032410817018,
+    "ROC AUC": NaN,
+    "F1 Score": 0.9568721209279207,
+    "Precision": 0.9570217549641249,
+    "Recall": 0.9568,
+    "Time Taken": 6.732631799997762
+  },
+  "elapsed_seconds": 43.36
+}

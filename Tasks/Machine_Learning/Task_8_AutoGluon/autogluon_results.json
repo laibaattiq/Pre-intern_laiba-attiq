@@ -1,0 +1,43 @@
+{
+  "task": "Task 8 \u2014 AutoGluon AutoML (TF-IDF SVD-80)",
+  "library": "autogluon.tabular",
+  "train_samples_used": 20000,
+  "test_samples": 10000,
+  "best_model": "WeightedEnsemble_L2",
+  "test_accuracy": 0.9515,
+  "test_accuracy_pct": 95.15,
+  "test_macro_f1": 0.9509,
+  "leaderboard": [
+    {
+      "model": "RandomForestEntr",
+      "score_test": 0.9531,
+      "score_val": 0.9515,
+      "fit_time": 25.59688448905945
+    },
+    {
+      "model": "RandomForestGini",
+      "score_test": 0.9527,
+      "score_val": 0.9515,
+      "fit_time": 17.56955862045288
+    },
+    {
+      "model": "ExtraTreesGini",
+      "score_test": 0.9515,
+      "score_val": 0.956,
+      "fit_time": 3.510685443878174
+    },
+    {
+      "model": "WeightedEnsemble_L2",
+      "score_test": 0.9515,
+      "score_val": 0.956,
+      "fit_time": 3.6055922508239746
+    },
+    {
+      "model": "ExtraTreesEntr",
+      "score_test": 0.9512,
+      "score_val": 0.9505,
+      "fit_time": 3.1841564178466797
+    }
+  ],
+  "elapsed_seconds": 57.19
+}

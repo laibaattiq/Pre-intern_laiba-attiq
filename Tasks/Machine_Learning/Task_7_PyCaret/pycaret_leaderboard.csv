@@ -1,0 +1,7 @@
+model_id,Model,Accuracy,AUC,Recall,Prec.,F1,Kappa,MCC,TT (Sec)
+lr,Logistic Regression,0.9542,0.0,0.9542,0.9545,0.9543,0.9427,0.9428,5.2633
+ridge,Ridge Classifier,0.9528,0.0,0.9528,0.9531,0.9529,0.941,0.941,3.11
+svm,SVM - Linear Kernel,0.9527,0.0,0.9527,0.9529,0.9527,0.9409,0.9409,4.0767
+rf,Random Forest Classifier,0.9519,0.9962,0.9519,0.952,0.9519,0.9398,0.9398,3.19
+knn,K Neighbors Classifier,0.9459,0.9854,0.9459,0.9468,0.9462,0.9324,0.9325,4.9067
+dt,Decision Tree Classifier,0.9178,0.9487,0.9178,0.918,0.9178,0.8972,0.8972,1.4567

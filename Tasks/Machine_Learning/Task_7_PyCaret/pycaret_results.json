@@ -1,0 +1,125 @@
+{
+  "task": "Task 7 \u2014 PyCaret AutoML (TF-IDF SVD-80)",
+  "library": "pycaret",
+  "train_samples_used": 20000,
+  "test_samples": 10000,
+  "cv_leaderboard": [
+    {
+      "model_id": "lr",
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9542,
+      "AUC": 0.0,
+      "Recall": 0.9542,
+      "Prec.": 0.9545,
+      "F1": 0.9543,
+      "Kappa": 0.9427,
+      "MCC": 0.9428,
+      "TT (Sec)": 5.2633
+    },
+    {
+      "model_id": "ridge",
+      "Model": "Ridge Classifier",
+      "Accuracy": 0.9528,
+      "AUC": 0.0,
+      "Recall": 0.9528,
+      "Prec.": 0.9531,
+      "F1": 0.9529,
+      "Kappa": 0.941,
+      "MCC": 0.941,
+      "TT (Sec)": 3.11
+    },
+    {
+      "model_id": "svm",
+      "Model": "SVM - Linear Kernel",
+      "Accuracy": 0.9527,
+      "AUC": 0.0,
+      "Recall": 0.9527,
+      "Prec.": 0.9529,
+      "F1": 0.9527,
+      "Kappa": 0.9409,
+      "MCC": 0.9409,
+      "TT (Sec)": 4.0767
+    },
+    {
+      "model_id": "rf",
+      "Model": "Random Forest Classifier",
+      "Accuracy": 0.9519,
+      "AUC": 0.9962,
+      "Recall": 0.9519,
+      "Prec.": 0.952,
+      "F1": 0.9519,
+      "Kappa": 0.9398,
+      "MCC": 0.9398,
+      "TT (Sec)": 3.19
+    },
+    {
+      "model_id": "knn",
+      "Model": "K Neighbors Classifier",
+      "Accuracy": 0.9459,
+      "AUC": 0.9854,
+      "Recall": 0.9459,
+      "Prec.": 0.9468,
+      "F1": 0.9462,
+      "Kappa": 0.9324,
+      "MCC": 0.9325,
+      "TT (Sec)": 4.9067
+    },
+    {
+      "model_id": "dt",
+      "Model": "Decision Tree Classifier",
+      "Accuracy": 0.9178,
+      "AUC": 0.9487,
+      "Recall": 0.9178,
+      "Prec.": 0.918,
+      "F1": 0.9178,
+      "Kappa": 0.8972,
+      "MCC": 0.8972,
+      "TT (Sec)": 1.4567
+    }
+  ],
+  "test_evaluation": [
+    {
+      "model": "LogisticRegression",
+      "test_accuracy": 0.9534,
+      "test_accuracy_pct": 95.34,
+      "test_macro_f1": 0.9528
+    },
+    {
+      "model": "RidgeClassifier",
+      "test_accuracy": 0.9517,
+      "test_accuracy_pct": 95.17,
+      "test_macro_f1": 0.951
+    },
+    {
+      "model": "SGDClassifier",
+      "test_accuracy": 0.9542,
+      "test_accuracy_pct": 95.42,
+      "test_macro_f1": 0.9535
+    },
+    {
+      "model": "RandomForestClassifier",
+      "test_accuracy": 0.951,
+      "test_accuracy_pct": 95.1,
+      "test_macro_f1": 0.9503
+    },
+    {
+      "model": "KNeighborsClassifier",
+      "test_accuracy": 0.9437,
+      "test_accuracy_pct": 94.37,
+      "test_macro_f1": 0.9432
+    },
+    {
+      "model": "DecisionTreeClassifier",
+      "test_accuracy": 0.9135,
+      "test_accuracy_pct": 91.35,
+      "test_macro_f1": 0.9126
+    }
+  ],
+  "best_model": {
+    "model": "SGDClassifier",
+    "test_accuracy": 0.9542,
+    "test_accuracy_pct": 95.42,
+    "test_macro_f1": 0.9535
+  },
+  "elapsed_seconds": 89.42
+}

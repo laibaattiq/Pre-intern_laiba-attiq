@@ -1,0 +1,93 @@
+{
+  "task": "Task 9 \u2014 FLAML AutoML (TF-IDF SVD-80)",
+  "library": "flaml",
+  "train_samples": 80000,
+  "test_samples": 10000,
+  "models": [
+    {
+      "estimator": "lrl2",
+      "best_config": {
+        "C": 15.99999999999999
+      },
+      "test_accuracy": 0.9587,
+      "test_accuracy_pct": 95.87,
+      "test_macro_f1": 0.9582,
+      "elapsed_seconds": 29.4
+    },
+    {
+      "estimator": "lrl1",
+      "best_config": {
+        "C": 3.9999999999999987
+      },
+      "test_accuracy": 0.9584,
+      "test_accuracy_pct": 95.84,
+      "test_macro_f1": 0.9579,
+      "elapsed_seconds": 66.39
+    },
+    {
+      "estimator": "rf",
+      "best_config": {
+        "n_estimators": 4,
+        "max_features": 0.1,
+        "max_leaves": 389,
+        "criterion": "entropy"
+      },
+      "test_accuracy": 0.9445,
+      "test_accuracy_pct": 94.45,
+      "test_macro_f1": 0.9437,
+      "elapsed_seconds": 26.38
+    },
+    {
+      "estimator": "extra_tree",
+      "best_config": {
+        "n_estimators": 107,
+        "max_features": 0.14041274066895676,
+        "max_leaves": 2643,
+        "criterion": "entropy"
+      },
+      "test_accuracy": 0.9547,
+      "test_accuracy_pct": 95.47,
+      "test_macro_f1": 0.954,
+      "elapsed_seconds": 35.29
+    },
+    {
+      "estimator": "kneighbor",
+      "best_config": {
+        "n_neighbors": 5
+      },
+      "test_accuracy": 0.9471,
+      "test_accuracy_pct": 94.71,
+      "test_macro_f1": 0.9466,
+      "elapsed_seconds": 27.7
+    },
+    {
+      "estimator": "xgboost",
+      "best_config": {
+        "n_estimators": 92,
+        "max_leaves": 15,
+        "min_child_weight": 0.24422272027038103,
+        "learning_rate": 0.23101250004699478,
+        "subsample": 0.8573931039160207,
+        "colsample_bylevel": 0.9521164725916693,
+        "colsample_bytree": 0.9543163259886843,
+        "reg_alpha": 0.0009765625,
+        "reg_lambda": 0.2012613119323725
+      },
+      "test_accuracy": 0.9559,
+      "test_accuracy_pct": 95.59,
+      "test_macro_f1": 0.9553,
+      "elapsed_seconds": 40.18
+    }
+  ],
+  "best_model": {
+    "estimator": "lrl2",
+    "best_config": {
+      "C": 15.99999999999999
+    },
+    "test_accuracy": 0.9587,
+    "test_accuracy_pct": 95.87,
+    "test_macro_f1": 0.9582,
+    "elapsed_seconds": 29.4
+  },
+  "elapsed_seconds": 225.38
+}

@@ -1,0 +1,76 @@
+{
+  "task": "Task 11 \u2014 H2O AutoML (TF-IDF SVD-80)",
+  "library": "h2o",
+  "train_samples_used": 20000,
+  "test_samples": 10000,
+  "leader_model_id": "StackedEnsemble_BestOfFamily_1_AutoML_1_20261208_15143",
+  "test_accuracy": 0.9538,
+  "test_accuracy_pct": 95.38,
+  "test_macro_f1": 0.9531,
+  "leaderboard": [
+    {
+      "model_id": "StackedEnsemble_BestOfFamily_1_AutoML_1_20261208_15143",
+      "mean_per_class_error": 0.0459782180142126,
+      "logloss": 0.1399448485271043,
+      "rmse": 0.1981130362277383,
+      "mse": 0.0392487751233731
+    },
+    {
+      "model_id": "GLM_1_AutoML_1_20261208_15143",
+      "mean_per_class_error": 0.0465530160864869,
+      "logloss": 0.2939092949495697,
+      "rmse": 0.286404105883677,
+      "mse": 0.0820273118670284
+    },
+    {
+      "model_id": "StackedEnsemble_AllModels_1_AutoML_1_20261208_15143",
+      "mean_per_class_error": 0.0477833910783945,
+      "logloss": 0.1489712396684109,
+      "rmse": 0.2034140765690383,
+      "mse": 0.0413772865464346
+    },
+    {
+      "model_id": "StackedEnsemble_BestOfFamily_2_AutoML_1_20261208_15143",
+      "mean_per_class_error": 0.0484504708251926,
+      "logloss": 0.1667074264301149,
+      "rmse": 0.2135265938509208,
+      "mse": 0.045593606281576
+    },
+    {
+      "model_id": "GBM_1_AutoML_1_20261208_15143",
+      "mean_per_class_error": 0.0488197100667965,
+      "logloss": 0.1536970632213467,
+      "rmse": 0.2026444840582885,
+      "mse": 0.0410647869192499
+    },
+    {
+      "model_id": "GBM_3_AutoML_1_20261208_15143",
+      "mean_per_class_error": 0.0542698238071543,
+      "logloss": 0.8876562627396998,
+      "rmse": 0.5846412026146364,
+      "mse": 0.3418053357946883
+    },
+    {
+      "model_id": "GBM_4_AutoML_1_20261208_15143",
+      "mean_per_class_error": 0.0553361598699158,
+      "logloss": 1.0508468977440328,
+      "rmse": 0.6479712139374835,
+      "mse": 0.419866694091616
+    },
+    {
+      "model_id": "GBM_2_AutoML_1_20261208_15143",
+      "mean_per_class_error": 0.0574175024944007,
+      "logloss": 1.006564169099529,
+      "rmse": 0.6311878371550094,
+      "mse": 0.3983980857724186
+    },
+    {
+      "model_id": "DRF_1_AutoML_1_20261208_15143",
+      "mean_per_class_error": 0.121894262884954,
+      "logloss": 2.971729940112553,
+      "rmse": 0.3294358105047151,
+      "mse": 0.1085279532428986
+    }
+  ],
+  "elapsed_seconds": 133.07
+}

@@ -1,0 +1,73 @@
+{
+  "task": "Task 10 \u2014 TPOT AutoML (TF-IDF SVD-80)",
+  "library": "tpot",
+  "train_samples_used": 15000,
+  "test_samples": 10000,
+  "best_pipeline": "Pipeline(steps=[('featureunion',\n                 FeatureUnion(transformer_list=[('functiontransformer-1',\n                                                 FunctionTransformer(func=<function copy at 0x00000275FF5B44C0>)),\n                                                ('functiontransformer-2',\n                                                 FunctionTransformer(func=<function copy at 0x00000275FF5B44C0>))])),\n                ('logisticregression',\n                 LogisticRegression(C=5.0, max_iter=300, random_state=42))])",
+  "test_accuracy": 0.9562,
+  "test_accuracy_pct": 95.62,
+  "test_macro_f1": 0.9557,
+  "evaluated_pipelines_sample": [
+    {
+      "pipeline": "LinearSVC(input_matrix, LinearSVC__C=0.1)",
+      "cv_accuracy": 0.9533
+    },
+    {
+      "pipeline": "DecisionTreeClassifier(input_matrix, DecisionTreeClassifier__max_depth=10, DecisionTreeClassifier__min_samples_leaf=5)",
+      "cv_accuracy": 0.9309
+    },
+    {
+      "pipeline": "KNeighborsClassifier(input_matrix, KNeighborsClassifier__n_neighbors=15)",
+      "cv_accuracy": 0.9461
+    },
+    {
+      "pipeline": "DecisionTreeClassifier(LinearSVC(input_matrix, LinearSVC__C=5.0), DecisionTreeClassifier__max_depth=25, DecisionTreeClassifier__min_samples_leaf=10)",
+      "cv_accuracy": 0.9463
+    },
+    {
+      "pipeline": "LinearSVC(CombineDFs(input_matrix, input_matrix), LinearSVC__C=0.5)",
+      "cv_accuracy": 0.9563
+    },
+    {
+      "pipeline": "LinearSVC(DecisionTreeClassifier(input_matrix, DecisionTreeClassifier__max_depth=10, DecisionTreeClassifier__min_samples_leaf=10), LinearSVC__C=0.5)",
+      "cv_accuracy": 0.9385
+    },
+    {
+      "pipeline": "RandomForestClassifier(RandomForestClassifier(input_matrix, RandomForestClassifier__max_depth=20, RandomForestClassifier__n_estimators=100), RandomForestClassifier__max_depth=20, RandomForestClassifier__n_estimators=100)",
+      "cv_accuracy": 0.9525
+    },
+    {
+      "pipeline": "DecisionTreeClassifier(KNeighborsClassifier(input_matrix, KNeighborsClassifier__n_neighbors=11), DecisionTreeClassifier__max_depth=25, DecisionTreeClassifier__min_samples_leaf=5)",
+      "cv_accuracy": 0.9353
+    },
+    {
+      "pipeline": "RandomForestClassifier(input_matrix, RandomForestClassifier__max_depth=28, RandomForestClassifier__n_estimators=100)",
+      "cv_accuracy": 0.9528
+    },
+    {
+      "pipeline": "LogisticRegression(CombineDFs(input_matrix, input_matrix), LogisticRegression__C=5.0, LogisticRegression__max_iter=300)",
+      "cv_accuracy": 0.9571
+    },
+    {
+      "pipeline": "LinearSVC(DecisionTreeClassifier(input_matrix, DecisionTreeClassifier__max_depth=10, DecisionTreeClassifier__min_samples_leaf=10), LinearSVC__C=1.0)",
+      "cv_accuracy": 0.9406
+    },
+    {
+      "pipeline": "LinearSVC(input_matrix, LinearSVC__C=5.0)",
+      "cv_accuracy": 0.9571
+    },
+    {
+      "pipeline": "DecisionTreeClassifier(LinearSVC(input_matrix, LinearSVC__C=5.0), DecisionTreeClassifier__max_depth=18, DecisionTreeClassifier__min_samples_leaf=10)",
+      "cv_accuracy": 0.9462
+    },
+    {
+      "pipeline": "DecisionTreeClassifier(LinearSVC(LogisticRegression(input_matrix, LogisticRegression__C=1.0, LogisticRegression__max_iter=300), LinearSVC__C=5.0), DecisionTreeClassifier__max_depth=25, DecisionTreeClassifier__min_samples_leaf=10)",
+      "cv_accuracy": 0.9453
+    },
+    {
+      "pipeline": "KNeighborsClassifier(RandomForestClassifier(input_matrix, RandomForestClassifier__max_depth=20, RandomForestClassifier__n_estimators=100), KNeighborsClassifier__n_neighbors=15)",
+      "cv_accuracy": 0.9525
+    }
+  ],
+  "elapsed_seconds": 162.68
+}
