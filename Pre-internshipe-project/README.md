@@ -59,7 +59,8 @@ AI_Project/
 │   └── 06_Summarization/                    # ≤5-sentence summarization (Gemini API + boilerplate cleaning)
 ├── 02_Feature_Engineering/
 │   ├── 01_NER_Entities/                     # spaCy NER extraction (ORG, PERSON, GPE)
-│   └── 02_Embeddings/                       # Entity-enriched 384-D embeddings (all-MiniLM-L6-v2)
+│   ├── 02_Embeddings/                       # Entity-enriched 384-D embeddings (all-MiniLM-L6-v2)
+│   └── 03_Validation_Summary/               # Summary vs article cosine similarity validation (mean: 0.9031)
 ├── Machine_Learning/
 │   ├── 01_News_Clustering/                  # Clustering notebooks & results (K-Means, HDBSCAN, DBSCAN, Hierarchical)
 │   └── 02_Data_Labeling/                    # Cluster labeling, source-domain validation & Gemini relabeling

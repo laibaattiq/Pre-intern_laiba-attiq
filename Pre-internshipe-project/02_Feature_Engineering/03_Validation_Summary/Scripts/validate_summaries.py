@@ -8,7 +8,7 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-AI_ROOT = BASE_DIR.parent.parent.parent
+AI_ROOT = BASE_DIR.parent.parent
 ART_EMB_PATH = AI_ROOT / "02_Feature_Engineering/02_Embeddings/Results/embeddings.npy"
 META_CSV_PATH = AI_ROOT / "02_Feature_Engineering/02_Embeddings/Results/metadata.csv"
 

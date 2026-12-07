@@ -7,8 +7,10 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Large embeddings & model checkpoint files (>100MB fails on GitHub)
-# Note: CSVs in this repo are 5-row samples for preview
+# Note: CSVs and embeddings.npy in this repo are 5-row samples for preview
 *.npy
+!02_Feature_Engineering/02_Embeddings/Results/embeddings.npy
+!02_Feature_Engineering/03_Validation_Summary/Summary_Embeddings/summary_embeddings.npy
 *.pt
 *.jsonl
 
