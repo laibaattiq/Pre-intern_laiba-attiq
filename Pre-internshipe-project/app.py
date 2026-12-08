@@ -12,12 +12,20 @@ import torch
 import torch.nn.functional as F
 
 APP_DIR = Path(__file__).resolve().parent
-MODEL_CODE_DIR = APP_DIR / "Model_Training" / "04_Model"
 CHECKPOINT_PATH = APP_DIR / "Model_Training" / "05_Model_Result" / "best_model.pt"
-if str(MODEL_CODE_DIR) not in sys.path:
-    sys.path.insert(0, str(MODEL_CODE_DIR))
 
-from model import build_model_and_tokenizer  # noqa: E402
+from transformers import AutoModelForSequenceClassification, AutoTokenizer  # noqa: E402
+
+
+def build_model_and_tokenizer(model_name: str, label_names: list[str], freeze_bottom_layers: int = 4):
+    """Load pre-trained transformer with classification head."""
+    label2id = {lbl: i for i, lbl in enumerate(label_names)}
+    id2label = {i: lbl for i, lbl in enumerate(label_names)}
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        model_name, num_labels=len(label_names), label2id=label2id, id2label=id2label
+    )
+    return model, tokenizer, label2id, id2label
 
 THEMES = {
     "Midnight Dark": {
