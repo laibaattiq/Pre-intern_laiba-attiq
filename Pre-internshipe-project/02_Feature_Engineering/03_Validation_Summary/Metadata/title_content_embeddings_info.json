@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-12-08T05:51:31.121489+00:00",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "input_text": "title + content[:1200]",
+  "num_articles": 100000,
+  "embedding_dim": 384,
+  "dtype": "float32",
+  "l2_normalized": true,
+  "output_file": "Summary_Embeddings/title_content_embeddings.npy"
+}

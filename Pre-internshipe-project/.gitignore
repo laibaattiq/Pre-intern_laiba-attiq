@@ -11,6 +11,7 @@ __pycache__/
 *.npy
 !02_Feature_Engineering/02_Embeddings/Results/embeddings.npy
 !02_Feature_Engineering/03_Validation_Summary/Summary_Embeddings/summary_embeddings.npy
+!02_Feature_Engineering/03_Validation_Summary/Summary_Embeddings/title_content_embeddings.npy
 *.pt
 *.jsonl
 
