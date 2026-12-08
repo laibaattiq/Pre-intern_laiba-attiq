@@ -1,0 +1,16 @@
+{
+  "model": "roberta-base",
+  "checkpoint": "best_model.pt",
+  "test_samples": 2500,
+  "multi_class_method": "One-vs-Rest (OvR)",
+  "macro_roc_auc": 0.9932,
+  "weighted_roc_auc": 0.9932,
+  "per_class_roc_auc": {
+    "Energy": 0.991,
+    "Health": 0.9969,
+    "Politics": 0.993,
+    "Sports": 0.9962,
+    "Technology": 0.9889
+  },
+  "elapsed_seconds": 830.07
+}
