@@ -1,6 +1,6 @@
 {
   "input_csv": "../../01_NER_Entities/Results/ner_entities.csv",
-  "content_csv": "../../../01_Data_Analysis/06_Summarization/Results/processed_data.csv",
+  "content_csv": "../../../01_Data_Analysis/07_Validation_Summary/Results/corrected_summaries_100k.csv",
   "output_npy": "../Results/embeddings.npy",
   "output_metadata_csv": "../Results/metadata.csv",
   "summary_json": "../Metadata/summary.json",

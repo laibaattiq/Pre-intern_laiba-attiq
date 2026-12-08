@@ -56,11 +56,11 @@ AI_Project/
 │   ├── 02_Preprocessing/                    # Deduplication, cleaning & quality flags (151,366 clean rows)
 │   ├── 03_Data_Validation/                  # Schema & rule-based validation (151,365 valid rows)
 │   ├── 05_Balanced/                         # Balanced 100k dataset (20,000 per category)
-│   └── 06_Summarization/                    # ≤5-sentence summarization (Gemini API + boilerplate cleaning)
+│   ├── 06_Summarization/                    # ≤5-sentence summarization (Gemini API + boilerplate cleaning)
+│   └── 07_Validation_Summary/               # Summary vs title+content validation & corrected_summaries_100k.csv
 ├── 02_Feature_Engineering/
 │   ├── 01_NER_Entities/                     # spaCy NER extraction (ORG, PERSON, GPE)
-│   ├── 02_Embeddings/                       # Entity-enriched 384-D embeddings (all-MiniLM-L6-v2)
-│   └── 03_Validation_Summary/               # Summary vs article cosine similarity validation (mean: 0.9031)
+│   └── 02_Embeddings/                       # Entity-enriched 384-D embeddings (all-MiniLM-L6-v2)
 ├── Machine_Learning/
 │   ├── 01_News_Clustering/                  # Clustering notebooks & results (K-Means, HDBSCAN, DBSCAN, Hierarchical)
 │   └── 02_Data_Labeling/                    # Cluster labeling, source-domain validation & Gemini relabeling
