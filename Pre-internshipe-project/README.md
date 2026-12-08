@@ -112,6 +112,15 @@ AI_Project/
 - **Implementation:** Used the **Gemini API** (`temperature = 0.2`, `max_tokens = 220`, multi-worker concurrency with `max_retries = 4` and periodic CSV checkpointing every `200` rows) to generate summaries of **≤ 5 sentences** per article, alongside boilerplate cleaning (`clean_boilerplate.py`).
 - **Outputs:** `processed_data.csv` (**100,000** non-empty summaries) and `summary.json`.
 
+### Phase 5B: Summary Validation & Correction (`01_Data_Analysis/07_Validation_Summary/`)
+- **Objective:** Verify semantic faithfulness of all **100,000** summaries against their original articles (`title + content`) without label leakage.
+- **Implementation (`Scripts/validate_title_content_vs_summary.py`):**
+  - Encoded `title + content` (`title_content_embeddings.npy`, `100,000 × 384`, `title_content_embeddings_info.json`) and `summary` (`summary_embeddings.npy`, `100,000 × 384`, `summary_embeddings_info.json`) separately using `sentence-transformers/all-MiniLM-L6-v2` (L2-normalized).
+  - Computed exact **Cosine Similarity** (`emb(title + content) · emb(summary)`): initially found **95,670** (`95.67%`) `VALID_HIGH` (`>= 0.50`), **2,255** `ACCEPTABLE` (`0.30–0.50`), and **2,075** `LOW_SIMILARITY` (`< 0.30`, mean `0.7858`).
+- **Low-Similarity Fix (`Scripts/fix_low_similarity_summaries.py`):**
+  - Re-summarized the **2,075** `LOW_SIMILARITY` articles via title-aligned extractive summarization (`fixed_low_similarity_summaries.csv`, mean new similarity **`0.8329`**), boosting overall **`VALID_HIGH`** to **97,706 (`97.71%`)**, **Mean Cosine Similarity** to **`0.8015`** (**Median: `0.8259`**), and reducing `LOW_SIMILARITY` to just **4** articles.
+- **Outputs:** `corrected_summaries_100k.csv`, `fixed_low_similarity_summaries.csv`, `title_content_vs_summary_scores.csv`, and `title_content_vs_summary_comparison.json`.
+
 ### Phase 6: NER & Entity-Enriched Embeddings (`02_Feature_Engineering/`)
 - **Step 6A — Named Entity Recognition (`01_NER_Entities/extract_ner.py`):**
   - Ran `spaCy` (`en_core_web_sm`) across all **100,000** articles to extract key real-world entities (`ORG`, `PERSON`, `GPE`).
