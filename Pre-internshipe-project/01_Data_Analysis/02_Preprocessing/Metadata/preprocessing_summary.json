@@ -7,11 +7,11 @@
   "missing_authors": 67040,
   "missing_content": 0,
   "critical_rows": 1,
-  "rows_needing_review": 6229,
+  "rows_needing_review": 0,
   "exact_duplicate_rows": 0,
   "duplicate_url_rows": 0,
   "duplicate_text_rows": 0,
-  "clean_rows": 151366,
-  "review_rows": 6229,
-  "rejected_rows": 1
+  "clean_rows": 151365,
+  "review_rows": 0,
+  "rejected_rows": 2
 }
