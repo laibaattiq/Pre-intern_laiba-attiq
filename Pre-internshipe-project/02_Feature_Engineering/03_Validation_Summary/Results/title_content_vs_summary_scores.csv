@@ -1,5 +1,5 @@
 news_url,title,cosine_similarity,validation_status
-https://techcrunch.com/podcast/crypto-exchange-kucoin-raises-150-million-at-10-billion-valuation,Crypto exchange KuCoin raises funds at $10 billion valuation,0.0108,LOW_SIMILARITY
+https://techcrunch.com/podcast/crypto-exchange-kucoin-raises-150-million-at-10-billion-valuation,Crypto exchange KuCoin raises funds at $10 billion valuation,0.9279,VALID_HIGH
 https://prospect.org/2001/08/27/monkey-doo/,Monkey Doo - The American Prospect,0.9149,VALID_HIGH
 https://www.canarymedia.com/articles/solar/chart-in-a-first-eu-grid-got-more-power-from-solar-than-coal-in-2024,"Chart: In a first, EU grid got more power from solar than coal in 2024",0.8766,VALID_HIGH
 https://techcrunch.com/video/is-the-ipo-party-over-the-future-of-returns-in-china,Is the IPO Party Over? The Future of Returns In China | TechCrunch,0.5583,VALID_HIGH
