@@ -1,0 +1,51 @@
+{
+  "total_articles": 100000,
+  "split_ratio": "80% train / 10% val / 10% test (stratified by category, random_state=42)",
+  "counts": {
+    "train": 80000,
+    "val": 10000,
+    "test": 10000
+  },
+  "categories": [
+    "Energy",
+    "Health",
+    "Politics",
+    "Sports",
+    "Technology"
+  ],
+  "category_counts": {
+    "total": {
+      "Energy": 20034,
+      "Health": 21251,
+      "Politics": 20333,
+      "Sports": 20122,
+      "Technology": 18260
+    },
+    "train": {
+      "Energy": 16027,
+      "Health": 17001,
+      "Politics": 16266,
+      "Sports": 16098,
+      "Technology": 14608
+    },
+    "val": {
+      "Energy": 2003,
+      "Health": 2125,
+      "Politics": 2034,
+      "Sports": 2012,
+      "Technology": 1826
+    },
+    "test": {
+      "Energy": 2004,
+      "Health": 2125,
+      "Politics": 2033,
+      "Sports": 2012,
+      "Technology": 1826
+    }
+  },
+  "label_sources": {
+    "clustering_verified": 87514,
+    "gemini_api_relabeled": 12486
+  },
+  "labeling_source": "Machine_Learning/02_Data_Labeling/Results/correctly_labeled.csv (87,514) + Machine_Learning/02_Data_Labeling/Results/relabeled_mislabeled_data.csv (12,486)"
+}
