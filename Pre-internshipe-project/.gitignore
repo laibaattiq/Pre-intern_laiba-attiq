@@ -1,17 +1,15 @@
 # Secrets & virtual environment (NEVER upload)
 .env
 .env.*
+!.env.example
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Large embeddings & model checkpoint files (>100MB fails on GitHub)
-# Note: CSVs and embeddings.npy in this repo are 5-row samples for preview
+# Large data, embeddings & model checkpoint files (>100MB fails on GitHub)
+*.csv
 *.npy
-!02_Feature_Engineering/02_Embeddings/Results/embeddings.npy
-!01_Data_Analysis/07_Validation_Summary/Summary_Embeddings/summary_embeddings.npy
-!01_Data_Analysis/07_Validation_Summary/Summary_Embeddings/title_content_embeddings.npy
 *.pt
 *.jsonl
 
@@ -19,6 +17,8 @@ __pycache__/
 03_Unsupervised_Learning_and_Labeling/
 04_Transformer/
 app_transformer.py
+app_deberta.py
+DeBERTa_Model_2_Visualization_Dashboard.html
 Machine_Learning/Model2/
 Machine_Learning/Model3_Clean_Data/
 Model_Training/Model2/
@@ -27,3 +27,7 @@ Model_Training/Model3_Clean_Data/
 01_Data_Analysis/02_Preprocessing/main.py
 01_Data_Analysis/02_Preprocessing/split.py
 01_Data_Analysis/02_Preprocessing/summarizer.py
+
+# Keep only Colab notebook in 04_Model on GitHub
+Model_Training/04_Model/*.py
+Model_Training_2/04_Model/Train_DeBERTa_Threshold_AUC_Kaggle.ipynb
