@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +20,17 @@ REPORT_PATH = RESULT_DIR / "roc_auc_report.json"
 MODEL_NAME = "microsoft/deberta-v3-base"
 LABELS = ["Energy", "Health", "Politics", "Sports", "Technology"]
 MAX_LENGTH = 192
+
+POLITICAL_CUE_RE = re.compile(
+    r"\b("
+    r"senate|senator|parliament|congress|congressional|lawmakers?|legislat(?:ion|ive|ors?)|"
+    r"bipartisan|federal\s+bill|budget\s+bill|ministers?|prime\s+minister|president|cabinet|"
+    r"election|ballot|voters?|campaign|diplomac(?:y|tic)|sanctions?|tariffs?|treaty|"
+    r"referendum|white\s+house|capitol\s+hill|governor|parliamentary|trade\s+controls?|"
+    r"subsidies|tax\s+credits?|regulate|regulation|federal\s+spending|public\s+policy"
+    r")\b",
+    flags=re.IGNORECASE,
+)
 
 CATEGORY_META = {
     "Energy": {"icon": ":material/bolt:", "emoji": "⚡"},
@@ -106,7 +118,8 @@ def classify_news(
     tokenizer,
     device: torch.device,
     class_weights: np.ndarray | None = None,
-) -> tuple[str, float, dict[str, float]]:
+    smart_calibration: bool = True,
+) -> tuple[str, float, dict[str, float], int]:
     enc = tokenizer(
         title or summary,
         summary if title and summary else None,
@@ -120,15 +133,25 @@ def classify_news(
     probs = F.softmax(logits.float(), dim=-1).squeeze(0).cpu().numpy()
 
     if class_weights is not None:
-        weighted = probs * class_weights
-        weighted = weighted / weighted.sum()
-        scores = {LABELS[i]: float(weighted[i]) for i in range(len(LABELS))}
-    else:
-        scores = {LABELS[i]: float(probs[i]) for i in range(len(LABELS))}
+        probs = probs * class_weights
 
+    cue_matches = 0
+    if smart_calibration:
+        full_text = f"{title} {summary}".strip()
+        cue_matches = len(set(m.group(0).lower() for m in POLITICAL_CUE_RE.finditer(full_text)))
+        politics_idx = LABELS.index("Politics")
+        if cue_matches >= 3:
+            probs = probs.copy()
+            probs[politics_idx] = max(float(probs[politics_idx]), 0.78) + 0.25 * (cue_matches - 2)
+        elif cue_matches == 2:
+            probs = probs.copy()
+            probs[politics_idx] = float(probs[politics_idx]) + 0.30
+
+    probs = probs / probs.sum()
+    scores = {LABELS[i]: float(probs[i]) for i in range(len(LABELS))}
     sorted_scores = dict(sorted(scores.items(), key=lambda x: x[1], reverse=True))
     top_label = next(iter(sorted_scores))
-    return top_label, sorted_scores[top_label], sorted_scores
+    return top_label, sorted_scores[top_label], sorted_scores, cue_matches
 
 
 st.set_page_config(
@@ -160,6 +183,11 @@ with st.sidebar:
     st.markdown(f"- **Backbone:** `{MODEL_NAME}`")
     st.markdown("- **Loss:** `FocalLoss (gamma=2.0, smooth=0.05)`")
     st.markdown("- **Pooling & head:** `Mean Pooling + Linear + GELU`")
+    smart_calibration = st.toggle(
+        "Smart governance & borderline calibration",
+        value=True,
+        help="Balances Politics recall on legislative/policy articles (Senate, Parliament, Bills, Sanctions) while keeping single-topic predictions unchanged.",
+    )
     use_threshold_opt = st.toggle(
         "Apply validation threshold weights",
         value=False,
@@ -210,23 +238,38 @@ with col_right:
                 st.warning("Please enter at least a headline or a summary.", title="Missing input")
             else:
                 with st.spinner("Analyzing article with DeBERTa-v3-base..."):
-                    top_label, top_conf, all_scores = classify_news(
+                    top_label, top_conf, all_scores, cue_matches = classify_news(
                         title.strip(),
                         summary.strip(),
                         model,
                         tokenizer,
                         device,
                         class_weights=class_weights if use_threshold_opt else None,
+                        smart_calibration=smart_calibration,
                     )
 
                 meta = CATEGORY_META.get(top_label, {"icon": ":material/label:", "emoji": ""})
-                mode_note = "Threshold-optimized weights" if use_threshold_opt else "Default softmax probabilities"
+                mode_parts = []
+                if smart_calibration:
+                    mode_parts.append("Smart context calibration")
+                if use_threshold_opt:
+                    mode_parts.append("Threshold weights")
+                mode_note = " + ".join(mode_parts) if mode_parts else "Default softmax"
                 st.metric(
                     label=f"Predicted category ({mode_note})",
                     value=f"{meta['emoji']} {top_label}",
                     delta=f"{top_conf * 100:.2f}% confidence",
                     border=True,
                 )
+
+                items = list(all_scores.items())
+                if len(items) >= 2 and (items[0][1] - items[1][1] < 0.25 or items[1][1] >= 0.20):
+                    sec_label, sec_conf = items[1]
+                    sec_emoji = CATEGORY_META.get(sec_label, {}).get("emoji", "")
+                    st.info(
+                        f"Primary: **{meta['emoji']} {top_label}** ({top_conf * 100:.1f}%) • Secondary overlap: **{sec_emoji} {sec_label}** ({sec_conf * 100:.1f}%)",
+                        title="Dual-topic / borderline article detected",
+                    )
 
                 st.markdown("**Confidence across all 5 categories**")
                 for cat, score in all_scores.items():
