@@ -16,6 +16,7 @@ __pycache__/
 # Folders & files excluded from GitHub upload
 03_Unsupervised_Learning_and_Labeling/
 04_Transformer/
+app.py
 app_transformer.py
 app_deberta.py
 DeBERTa_Model_2_Visualization_Dashboard.html
