@@ -1,4 +1,4 @@
-"""Re-label mislabeled news articles using Gemini API (Title + Summary only) with strict validation."""
+"""Re-label the 12,486 mislabeled news articles again using Gemini API key (.env) with Title + Summary only and strict validation (VALID_CATEGORIES, JSON schema, article_idx match, and low-confidence < 0.70 recheck)."""
 from __future__ import annotations
 
 import json
@@ -14,12 +14,16 @@ import requests
 VALID_CATEGORIES = ["Energy", "Health", "Politics", "Sports", "Technology"]
 VALID_CAT_MAP = {c.lower(): c for c in VALID_CATEGORIES}
 
-BASE_DIR = Path(__file__).resolve().parent
-INPUT_CSV = BASE_DIR / "mislabeled_data.csv"
-CHECKPOINT_JSONL = BASE_DIR / "relabeling_checkpoint.jsonl"
-OUTPUT_CSV = BASE_DIR / "relabeled_mislabeled_data.csv"
-REPORT_JSON = BASE_DIR / "relabeling_report.json"
-ENV_PATH = Path(r"C:\Users\User\OneDrive\Desktop\projecct\.env")
+BASE_DIR = Path(__file__).resolve().parent.parent
+RESULTS_DIR = BASE_DIR / "Results"
+META_DIR = BASE_DIR / "Metadata"
+AI_ROOT = BASE_DIR.parent.parent
+
+INPUT_CSV = RESULTS_DIR / "mislabeled_data.csv"
+CHECKPOINT_JSONL = META_DIR / "relabeling_checkpoint.jsonl"
+OUTPUT_CSV = RESULTS_DIR / "relabeled_mislabeled_data.csv"
+REPORT_JSON = META_DIR / "relabeling_report.json"
+ENV_PATH = AI_ROOT / ".env"
 
 BATCH_SIZE = 80
 MAX_WORKERS = 4
@@ -55,8 +59,10 @@ def load_env(env_path: Path) -> dict[str, str]:
 def get_api_config() -> tuple[list[str], str]:
     env_vars = load_env(ENV_PATH)
     raw = ",".join([
+        os.getenv("GEMINI_API_KEY", ""),
         os.getenv("LLM_API_KEYS", ""),
         os.getenv("LLM_API_KEY", ""),
+        env_vars.get("GEMINI_API_KEY", ""),
         env_vars.get("LLM_API_KEYS", ""),
         env_vars.get("LLM_API_KEY", ""),
     ])
