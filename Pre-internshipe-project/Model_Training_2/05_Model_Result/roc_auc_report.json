@@ -1,0 +1,23 @@
+{
+  "model": "microsoft/deberta-v3-base",
+  "macro_roc_auc": 0.9986,
+  "weighted_roc_auc": 0.9987,
+  "per_class_roc_auc": {
+    "Energy": 0.9987,
+    "Health": 0.9991,
+    "Politics": 0.9985,
+    "Sports": 0.9998,
+    "Technology": 0.997
+  },
+  "default_test_accuracy": 0.9658,
+  "threshold_opt_test_accuracy": 0.9645,
+  "default_macro_f1": 0.9653,
+  "threshold_opt_macro_f1": 0.964,
+  "optimal_class_weights": {
+    "Energy": 0.95,
+    "Health": 1.1,
+    "Politics": 0.775,
+    "Sports": 0.75,
+    "Technology": 1.0
+  }
+}
