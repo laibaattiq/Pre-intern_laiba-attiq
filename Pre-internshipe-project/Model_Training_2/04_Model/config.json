@@ -18,6 +18,7 @@
   "loss_function": "FocalLoss",
   "focal_gamma": 2.0,
   "label_smoothing": 0.05,
+  "class_weights": "balanced_inverse_frequency",
   "activation": "GELU",
   "hidden_dropout": 0.2,
   "classifier_dropout": 0.3,
