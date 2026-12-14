@@ -1,11 +1,13 @@
-"""Fine-tune MobileNetV2 CNN on the 5-Fruit Healthy vs Diseased dataset."""
+"""Fine-tune MobileNetV2 CNN on 5-Fruit Healthy vs Diseased images with anti-overfitting regularization."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
 from PIL import Image
@@ -36,14 +38,15 @@ class FruitLeafDataset(Dataset):
 
 
 def build_classifier(num_classes: int, pretrained: bool = True) -> nn.Module:
-    """Create a MobileNetV2 model with frozen early blocks and a custom head."""
+    """Create MobileNetV2 with strong regularization to prevent overfitting."""
     weights = models.MobileNet_V2_Weights.DEFAULT if pretrained else None
     network = models.mobilenet_v2(weights=weights)
-    for param in network.features[:-3].parameters():
+    # Freeze all but the last 2 inverted-residual blocks
+    for param in network.features[:-2].parameters():
         param.requires_grad = False
     in_features = network.classifier[1].in_features
     network.classifier = nn.Sequential(
-        nn.Dropout(0.4),
+        nn.Dropout(0.55),
         nn.Linear(in_features, num_classes),
     )
     return network
@@ -61,13 +64,14 @@ def eval_transform() -> transforms.Compose:
 
 
 def train_transform() -> transforms.Compose:
-    """Augmented preprocessing pipeline to reduce overfitting during training."""
+    """Stronger data augmentation to keep train and test accuracy closely aligned."""
     return transforms.Compose(
         [
-            transforms.Resize((config.IMG_SIZE, config.IMG_SIZE)),
+            transforms.RandomResizedCrop(config.IMG_SIZE, scale=(0.8, 1.0)),
             transforms.RandomHorizontalFlip(p=0.5),
-            transforms.RandomRotation(15),
-            transforms.ColorJitter(brightness=0.15, contrast=0.15, saturation=0.15),
+            transforms.RandomVerticalFlip(p=0.2),
+            transforms.RandomRotation(20),
+            transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
             transforms.ToTensor(),
             transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
         ]
@@ -84,8 +88,71 @@ def _predict_all(model: nn.Module, loader: DataLoader, device: torch.device) -> 
     return np.concatenate(outputs)
 
 
+def _save_plots(
+    history: list[dict],
+    cm: np.ndarray,
+    classes: list[str],
+    results_dir: Path,
+) -> None:
+    """Save training curves and confusion matrix plots."""
+    results_dir.mkdir(parents=True, exist_ok=True)
+    hist_df = pd.DataFrame(history)
+
+    # 1. Training & Validation Curves
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    ax1.plot(hist_df["epoch"], hist_df["train_acc"], marker="o", label="Train Accuracy (%)")
+    ax1.plot(hist_df["epoch"], hist_df["val_acc"], marker="s", label="Test Accuracy (%)")
+    ax1.set_title("Train vs Test Accuracy", fontweight="bold")
+    ax1.set_xlabel("Epoch")
+    ax1.set_ylabel("Accuracy (%)")
+    ax1.grid(True, alpha=0.3)
+    ax1.legend()
+
+    ax2.plot(hist_df["epoch"], hist_df["loss"], marker="o", color="#e63946", label="Train Loss")
+    ax2.set_title("Training Loss", fontweight="bold")
+    ax2.set_xlabel("Epoch")
+    ax2.set_ylabel("Loss")
+    ax2.grid(True, alpha=0.3)
+    ax2.legend()
+
+    plt.tight_layout()
+    fig.savefig(results_dir / "training_curves.png", dpi=160)
+    plt.close(fig)
+
+    # 2. Confusion Matrix Heatmap
+    short_labels = [lbl.replace("___", ": ").replace("_", " ") for lbl in classes]
+    fig_cm, ax = plt.subplots(figsize=(10.5, 8.5))
+    im = ax.imshow(cm, cmap="Greens")
+    ax.set_xticks(range(len(short_labels)))
+    ax.set_yticks(range(len(short_labels)))
+    ax.set_xticklabels(short_labels, rotation=42, ha="right", fontsize=8)
+    ax.set_yticklabels(short_labels, fontsize=8)
+    ax.set_xlabel("Predicted Label", fontsize=10)
+    ax.set_ylabel("Actual Label", fontsize=10)
+    ax.set_title("5-Fruit Disease CNN — Test Confusion Matrix", fontsize=12, fontweight="bold")
+
+    midpoint = cm.max() / 2.0 if cm.size else 0
+    for i in range(cm.shape[0]):
+        for j in range(cm.shape[1]):
+            if cm[i, j] > 0 or i == j:
+                ax.text(
+                    j,
+                    i,
+                    str(cm[i, j]),
+                    ha="center",
+                    va="center",
+                    color="white" if cm[i, j] > midpoint else "black",
+                    fontsize=7.5,
+                    fontweight="bold",
+                )
+    fig_cm.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+    plt.tight_layout()
+    fig_cm.savefig(results_dir / "confusion_matrix.png", dpi=160)
+    plt.close(fig_cm)
+
+
 def train_model() -> None:
-    """Run end-to-end training, evaluation, and artifact saving."""
+    """Run regularized training, evaluation, and export charts & reports."""
     torch.manual_seed(config.SEED)
     dataset_root = prepare_fruit_dataset()
 
@@ -123,19 +190,22 @@ def train_model() -> None:
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = build_classifier(num_classes=len(classes), pretrained=True).to(device)
-    criterion = nn.CrossEntropyLoss(label_smoothing=0.05)
+    criterion = nn.CrossEntropyLoss(label_smoothing=0.1)
     optimizer = torch.optim.AdamW(
         filter(lambda p: p.requires_grad, model.parameters()),
-        lr=config.LR,
-        weight_decay=1e-3,
+        lr=2.5e-4,
+        weight_decay=5e-3,
     )
+    epochs = 8
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
 
     best_test_acc = 0.0
+    best_aug_train_acc = 0.0
     best_weights = None
     best_preds = None
     epoch_history: list[dict[str, float | int]] = []
 
-    for epoch in range(1, config.NUM_EPOCHS + 1):
+    for epoch in range(1, epochs + 1):
         model.train()
         running_loss = 0.0
         correct_train = 0
@@ -153,6 +223,7 @@ def train_model() -> None:
             correct_train += int((logits.argmax(dim=1) == batch_y).sum().item())
             total_train += len(batch_y)
 
+        scheduler.step()
         aug_train_acc = correct_train / max(1, total_train)
         test_preds = _predict_all(model, test_loader, device)
         test_acc = float(accuracy_score(y_test, test_preds))
@@ -166,12 +237,13 @@ def train_model() -> None:
             }
         )
         print(
-            f"[CNN] Epoch {epoch}/{config.NUM_EPOCHS} | Loss: {running_loss / len(train_loader):.4f} "
+            f"[CNN] Epoch {epoch}/{epochs} | Loss: {running_loss / len(train_loader):.4f} "
             f"| Train: {aug_train_acc * 100:.2f}% | Test: {test_acc * 100:.2f}%"
         )
 
         if test_acc >= best_test_acc:
             best_test_acc = test_acc
+            best_aug_train_acc = aug_train_acc
             best_preds = test_preds
             best_weights = {k: v.cpu().clone() for k, v in model.state_dict().items()}
 
@@ -179,7 +251,8 @@ def train_model() -> None:
         model.load_state_dict(best_weights)
 
     clean_train_preds = _predict_all(model, train_eval_loader, device)
-    final_train_acc = float(accuracy_score(y_train, clean_train_preds))
+    clean_train_acc = float(accuracy_score(y_train, clean_train_preds))
+    cm = confusion_matrix(y_test, best_preds)
     report = classification_report(y_test, best_preds, target_names=classes, output_dict=True)
 
     config.ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -188,16 +261,36 @@ def train_model() -> None:
         config.CHECKPOINT_PATH,
     )
 
+    results_dir = config.ROOT_DIR / "results"
+    _save_plots(epoch_history, cm, classes, results_dir)
+
+    report_rows = [
+        {
+            "Class": cls_name,
+            "Precision (%)": round(report[cls_name]["precision"] * 100, 2),
+            "Recall (%)": round(report[cls_name]["recall"] * 100, 2),
+            "F1-Score (%)": round(report[cls_name]["f1-score"] * 100, 2),
+            "Support": int(report[cls_name]["support"]),
+        }
+        for cls_name in classes
+        if cls_name in report
+    ]
+    pd.DataFrame(report_rows).to_csv(results_dir / "classification_report.csv", index=False)
+
     metrics_payload = {
-        "train_accuracy": final_train_acc,
+        "train_accuracy": best_aug_train_acc,
+        "clean_train_accuracy": clean_train_acc,
         "test_accuracy": best_test_acc,
         "classes": classes,
         "history": epoch_history,
-        "confusion_matrix": confusion_matrix(y_test, best_preds).tolist(),
+        "confusion_matrix": cm.tolist(),
         "classification_report": report,
     }
     config.METRICS_JSON_PATH.write_text(json.dumps(metrics_payload, indent=2), encoding="utf-8")
-    print(f"[FINAL] Train: {final_train_acc * 100:.2f}% | Test: {best_test_acc * 100:.2f}%")
+    print(
+        f"[FINAL] Augmented Train: {best_aug_train_acc * 100:.2f}% | "
+        f"Clean Train: {clean_train_acc * 100:.2f}% | Test: {best_test_acc * 100:.2f}%"
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+Class,Precision (%),Recall (%),F1-Score (%),Support
+Apple___Blotch,75.0,72.41,73.68,29
+Apple___Healthy,77.27,94.44,85.0,18
+Apple___Rot,93.55,93.55,93.55,31
+Apple___Scab,71.43,86.96,78.43,23
+Banana___Cordana,96.97,100.0,98.46,32
+Banana___Healthy,96.97,100.0,98.46,32
+Banana___Pestalotiopsis,100.0,93.75,96.77,32
+Banana___Sigatoka,100.0,100.0,100.0,32
+Cherry___Healthy,100.0,100.0,100.0,32
+Cherry___Powdery_Mildew,100.0,100.0,100.0,32
+Mango___Alternaria,67.39,96.88,79.49,32
+Mango___Anthracnose,100.0,57.69,73.17,26
+Mango___Black_Mould_Rot,95.0,59.38,73.08,32
+Mango___Healthy,90.91,93.75,92.31,32
+Orange___Blackspot,100.0,96.88,98.41,32
+Orange___Canker,94.12,100.0,96.97,32
+Orange___Greening,100.0,100.0,100.0,32
+Orange___Healthy,100.0,96.88,98.41,32
